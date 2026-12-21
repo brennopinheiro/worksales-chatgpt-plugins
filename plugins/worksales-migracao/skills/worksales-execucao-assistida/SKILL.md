@@ -56,11 +56,15 @@ Duas partes, nesta ordem:
 2. **Criar estrutura antes dos dados (uma prévia por bloco, com ok explícito):**
    - Pastas e pipelines: `crm_pipeline_folder_save`, `crm_pipeline_structure_save`, `crm_pipeline_stages_propose` (conferindo `journey_stage` sem `pagamento` e sem regressão).
    - Motivos de perda: `crm_loss_reason_create`.
-   - Campos personalizados de Contato e de Card: `crm_custom_field_create` (`entity_type: "contact"` ou `"deal"`) e `crm_custom_field_save`.
+   - Campos personalizados de Contato e de Card: `crm_custom_field_create` (`entity_type: "contact"` ou `"deal"`) e `crm_custom_field_save`. Com muitos campos ou tags, a alternativa é entregar `modelo-fields.csv` e `modelo-tags.csv` preenchidos para o cliente importar pela tela (tipos Campos personalizados e Tags).
    - Distribuição (somente se aprovada na planta): `crm_distribution_pipeline_save` e `crm_distribution_team_rules_save`.
 3. **Reler tudo pelo MCP para provar que ficou como pedido:** chamar `crm_pipeline_read`, `crm_pipeline_setup_read`, `crm_account_catalog_read` e `worksales_painel_consultar` (`field_catalog_context`). Comparar item a item com a planta e fechar o gate `estrutura_criada`.
 4. **Conferir que times, canais e modelos de mensagem estão prontos** (frentes A e B) antes de liberar a importação.
-5. **Teste pequeno, feito pelo cliente:** entregar a planilha de teste (1 contato com 1 card completo, ou poucas linhas) e o roteiro da tela: menu Importações, tipo de importação, arquivo, correspondência de colunas, regra para contatos existentes (`preserve` por padrão) e pipeline/etapa quando houver cards. Depois que o cliente importar, ler o resultado com `crm_import_read` e conferir na tela, com o cliente, cada campo, vínculo e etapa.
+5. **Teste pequeno, feito pelo cliente:** entregar a planilha de teste (1 contato com 1 card completo, ou poucas linhas), no modelo oficial, e o roteiro da tela:
+   - Caminho: **Contatos › Importações › Nova importação**. A tela tem 4 passos: **1. Tipo, 2. Arquivo, 3. Mapeamento, 4. Conferência**. Nada é gravado antes da conferência.
+   - Tipo: **Contatos** primeiro; depois **Oportunidades**; por último **Conversas**. Em contatos, escolher **Só contatos** ou **Contatos e oportunidades** (cada contato vira um card) conforme a planta.
+   - Mapeamento: conferir com o cliente que cada coluna caiu no campo certo, inclusive as colunas de campos personalizados.
+   - Conferência: ler os números antes de confirmar. Depois que o cliente importar, ler o resultado com `crm_import_read` e conferir na tela, com o cliente, cada campo, vínculo e etapa.
 6. **Piloto (50 a 200 registros com casos feios), feito pelo cliente:** mesma rotina, cobrindo duplicado, sem dono, cliente que também é lead e grafia atípica. Ler erros e linhas ignoradas com `crm_import_read`, registrar em `05-execucao/log-execucao.md`, propor a correção na planilha e fechar o gate `piloto_aprovado`.
 7. **Restante em lotes, feito pelo cliente, na ordem:** Empresas (se houver) → Contatos → lista de quem não quer receber mensagens (privacidade nativa) → Cards → Tarefas futuras → Histórico/Mensagens. Um lote por vez, conferido antes do próximo.
 8. **Delta da virada:** o cliente sobe o lote final com o que entrou na origem entre o corte e o Dia D.
