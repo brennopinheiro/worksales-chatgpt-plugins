@@ -2,6 +2,8 @@
 
 Este manual mostra como instalar o assistente de migração da WorkSales no ChatGPT e começar a usar. Leva uns 15 minutos.
 
+> Usa o Claude também, ou só ele? Veja o [Guia de instalação](https://github.com/brennopinheiro/worksales-chatgpt-plugins/blob/main/GUIA-DE-INSTALACAO.md).
+
 ## O que você ganha
 
 Um assistente que conduz a mudança do seu CRM atual para a WorkSales, em português simples e uma pergunta por vez. Ele desenha com você a operação, lê o sistema antigo, limpa os dados e monta tudo na WorkSales, **sempre mostrando uma prévia antes e esperando o seu "sim"**.
@@ -14,7 +16,7 @@ Um assistente que conduz a mudança do seu CRM atual para a WorkSales, em portug
 
 ## Passo 1 · Instalar o plugin
 
-1. No ChatGPT, abra **Plugins** e procure **WorkSales Migração**.
+1. No ChatGPT, abra **Plugins** e procure **WorkSales Migração**. Se ele não aparecer, o seu especialista WorkSales envia o caminho de instalação.
 2. Clique em **Instalar**.
 
 > Conta de empresa: se o plugin não aparecer, peça ao administrador do ChatGPT para liberar o **WorkSales Migração** no workspace.
