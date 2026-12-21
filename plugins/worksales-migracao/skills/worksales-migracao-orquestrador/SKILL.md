@@ -14,9 +14,13 @@ Esta skill é a recepção do projeto. O cliente geralmente não sabe o que é p
 1. Dê boas-vindas e explique em 3 frases o que vai acontecer: "Vamos levar sua operação para a WorkSales em 7 etapas. Primeiro desenhamos como vocês trabalham, depois limpamos e levamos os dados, e no fim viramos a chave com segurança. Nada muda na sua conta sem você ver antes e dizer sim."
 2. Se as conexões ainda não foram testadas, chame `worksales-migracao-setup` antes de qualquer outra coisa.
 3. Pergunte, uma por vez: nome da empresa; qual sistema usam hoje; se é só organizar a WorkSales ou também trazer dados de outro sistema; quem aprova as decisões; se há CS ou especialista da WorkSales acompanhando.
-4. Mostre o mapa da jornada (abaixo) com a etapa atual marcada e diga qual é o próximo passo e quanto tempo costuma levar.
+4. Se vão trazer dados de outro sistema, ofereça os dois caminhos e deixe o cliente escolher:
+   - **Caminho completo (recomendado):** redesenhar a operação com o método do Playbook antes de importar. Leva mais conversa e deixa a WorkSales organizada desde o primeiro dia.
+   - **Caminho rápido:** importar do jeito que está hoje, com os mesmos nomes, e melhorar com o tempo. Use a skill `worksales-importacao-direta`, que tem um mapa próprio de 5 etapas.
+   Registre a escolha em `caminho` no estado do projeto. O cliente pode trocar do rápido para o completo a qualquer momento.
+5. No caminho completo, mostre o mapa da jornada (abaixo) com a etapa atual marcada e diga qual é o próximo passo e quanto tempo costuma levar.
 
-**Projeto em andamento ("onde paramos?"):** leia o estado do projeto e responda com o mapa, as aprovações pendentes (em palavras simples, com quem precisa aprovar) e uma única recomendação de próximo passo.
+**Projeto em andamento ("onde paramos?"):** leia o estado do projeto (inclusive `caminho`: no rápido, use o mapa da skill `worksales-importacao-direta`) e responda com o mapa, as aprovações pendentes (em palavras simples, com quem precisa aprovar) e uma única recomendação de próximo passo.
 
 **Mapa da jornada (mostre sempre assim, marcando a etapa atual com ▶ e as concluídas com ✓):**
 ```

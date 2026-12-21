@@ -16,6 +16,15 @@
 | D. Automações e robôs | `worksales-migracao-fluxos-ia` | `fluxos_inventariados`, `fluxos_triados_4_baldes`, `rascunhos_fluxos_aprovados` |
 | E. Agentes de IA | `worksales-preparacao-base-conhecimento` + `worksales-geracao-prompt-agente` | `base_conhecimento_aprovada`, `contexto_proposto_aprovado`, `prompt_agente_aprovado`, `agente_playground_validado` |
 
+## Caminho rápido (importar como está)
+| Etapa que o cliente vê | Skill | Aprovação |
+| --- | --- | --- |
+| 1. Preparar e conectar | `worksales-migracao-setup` | `conexoes_testadas` |
+| 2. De/para simplificado | `worksales-importacao-direta` | `depara_simples_aprovado` |
+| 3. Montar igual na WorkSales | `worksales-importacao-direta` | `estrutura_criada` |
+| 4. Importar os dados (feito pelo cliente) | `worksales-importacao-direta` + `worksales-execucao-assistida` | `piloto_aprovado` |
+| 5. Virar a chave | `worksales-validacao-golive` | `go_nogo` |
+
 ## Fluxo principal e frentes paralelas
 1. **F1 `worksales-nivelamento-processo`** (usa **F2 `worksales-templates-biblioteca`**) -> gate: `planta_aprovada`.
 2. **F3 `worksales-origem-auditoria-depara`** -> gate: `depara_assinado`.
@@ -37,6 +46,7 @@
 cliente: "<slug-do-cliente>"
 crm_origem: "<origem>"
 escopo: "nivelamento_e_migracao" # ou "so_nivelamento"
+caminho: "completo" # ou "importar_como_esta" (skill worksales-importacao-direta)
 dono_migracao: "<nome>"
 aprovadores:
   negocio: "<nome>"
@@ -48,6 +58,7 @@ gates:
   conexoes_testadas: { status: aberto, por: null, data: null }
   planta_aprovada: { status: aberto, por: null, data: null }
   depara_assinado: { status: aberto, por: null, data: null }
+  depara_simples_aprovado: { status: aberto, por: null, data: null } # só no caminho rápido
   regras_limpeza_aprovadas: { status: aberto, por: null, data: null }
   estrutura_criada: { status: aberto, por: null, data: null }
   piloto_aprovado: { status: aberto, por: null, data: null }

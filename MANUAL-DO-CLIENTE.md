@@ -49,6 +49,8 @@ O teste só lê. Nada muda na WorkSales nem no seu sistema antigo.
 
 Escreva **"quero começar minha migração para a WorkSales"**. Para retomar outro dia, abra o projeto e escreva **"onde paramos?"**.
 
+Quer só levar a operação do jeito que está hoje, sem redesenhar? Escreva **"quero importar do jeito que está"**: o assistente faz um de/para simplificado e prepara as planilhas para você subir.
+
 ## Como o assistente lê o seu sistema antigo
 
 - **Conector com login:** se o seu sistema tiver plugin ou app no ChatGPT, conecte com um usuário **só de leitura**.
