@@ -4,10 +4,11 @@
 1. Backup do destino + provar automações desligadas (`list_automations`).
 2. Estrutura: usuários/times -> pastas e pipelines -> etapas (`journey_stage` crescente, sem `pagamento`) -> motivos de perda -> campos Contato e Card -> tags.
 3. Releitura de prova pelo MCP (`crm_pipeline_read`, `crm_pipeline_setup_read`, `crm_account_catalog_read`, `field_catalog_context`).
-4. Teste de 1 registro completo (contato + Card).
-5. Piloto de 50 a 200 registros com casos de borda.
-6. Carga total: Contatos -> Opt-outs (`crm_contact_privacy`) -> Cards -> Tarefas futuras -> Histórico/Mensagens.
-7. Delta da virada.
+4. Times, canais e modelos de mensagem prontos.
+5. **Daqui em diante, quem importa é o cliente, na tela de importação (menu Importações).** Teste pequeno (1 contato + 1 Card completo).
+6. Piloto de 50 a 200 registros com casos de borda.
+7. Restante em lotes: Contatos -> Opt-outs (privacidade nativa) -> Cards -> Tarefas futuras -> Histórico/Mensagens.
+8. Delta da virada.
 
 ## Ferramentas de estrutura (todas devolvem prévia + `approval_id`)
 - `crm_pipeline_folder_save`, `crm_pipeline_structure_save`, `crm_pipeline_stages_propose`
@@ -16,9 +17,10 @@
 - `crm_distribution_pipeline_save`, `crm_distribution_team_rules_save`
 - Confirmação: `worksales_confirmar` (somente após ok explícito do usuário).
 
-## Dados em lote
-- MCP: `crm_import_contacts_start` + monitoramento em `crm_import_read`.
-- Painel (`crm_import`): `contacts`, `deals`, `messages`, `fields`, `tags` em 3 passos (create, stage até 100 linhas, confirm) com `preview-contacts` e `preview-messages`. Operado por Dono ou Admin.
+## Dados em lote: importação feita pelo cliente
+- O cliente (Dono ou Admin) sobe as planilhas no módulo de importação da WorkSales: contatos, cards, mensagens, campos e tags.
+- O assistente só **lê** o andamento: `crm_import_read` (lista das importações, erros e avisos por linha).
+- **Não usar** `crm_import_contacts_start` nem escrita do painel `crm_import`. A ferramenta existe, mas recebe as linhas pela conversa (até 1.000 por chamada) e não substitui a tela: a decisão é que os dados entrem pelo módulo, pelas mãos do cliente.
 
 ## Bloqueios de segurança
 - Jamais passar `command` de escrita para `worksales_painel_consultar` em `tag_organization`, `tag_categories`, `tag_naming`, `form_themes` ou `form_folders`.

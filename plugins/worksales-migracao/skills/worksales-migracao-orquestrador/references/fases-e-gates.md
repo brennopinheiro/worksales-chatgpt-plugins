@@ -4,10 +4,10 @@
 | Etapa que o cliente vê | Skill | Aprovação (gate no estado) |
 | --- | --- | --- |
 | 1. Preparar e conectar | `worksales-migracao-setup` | `conexoes_testadas` |
-| 2. Desenhar a casa nova | `worksales-nivelamento-processo` + `worksales-templates-biblioteca` | `planta_aprovada` |
-| 3. Raio-x do sistema antigo | `worksales-origem-auditoria-depara` | `depara_assinado` |
-| 4. Limpar os dados | `worksales-higienizacao-carga` | `regras_limpeza_aprovadas` |
-| 5. Montar e carregar | `worksales-execucao-assistida` | `estrutura_criada`, `piloto_aprovado` |
+| 2. Mapear a operação | `worksales-nivelamento-processo` + `worksales-templates-biblioteca` | `planta_aprovada` |
+| 3. Fazer o de/para | `worksales-origem-auditoria-depara` | `depara_assinado` |
+| 4. Montar a WorkSales | `worksales-execucao-assistida` (estrutura) + frentes A e B | `estrutura_criada` |
+| 5. Importar os dados (feito pelo cliente, na tela de importação) | `worksales-higienizacao-carga` (planilhas) + `worksales-execucao-assistida` (acompanha e confere) | `regras_limpeza_aprovadas`, `piloto_aprovado` |
 | 6. Virar a chave | `worksales-validacao-golive` | `go_nogo`, `hipercare_encerrado` |
 | 7. Primeiras semanas | `worksales-validacao-golive` | `receita_liquida_definida`, `renovacao_expansao_configurada`, `governanca_semanas_1_4_cumprida`, `crm_antigo_desligavel` |
 | A. Canais e WhatsApp | `worksales-canais-coexistencia` | `historico_mensagens_decidido` |
@@ -19,9 +19,10 @@
 ## Fluxo principal e frentes paralelas
 1. **F1 `worksales-nivelamento-processo`** (usa **F2 `worksales-templates-biblioteca`**) -> gate: `planta_aprovada`.
 2. **F3 `worksales-origem-auditoria-depara`** -> gate: `depara_assinado`.
-3. **F4 `worksales-higienizacao-carga`** -> gate: `regras_limpeza_aprovadas`.
-4. **F5 `worksales-execucao-assistida`** -> gates: `estrutura_criada`, `piloto_aprovado`.
-5. **F7 `worksales-validacao-golive`** -> gates: `go_nogo`, `hipercare_encerrado`, `receita_liquida_definida`, `renovacao_expansao_configurada`, `governanca_semanas_1_4_cumprida`, `crm_antigo_desligavel`.
+3. **F5 `worksales-execucao-assistida` (montar)** -> gate: `estrutura_criada`. Times, canais e modelos de mensagem (F6 e F11) prontos antes da importação.
+4. **F4 `worksales-higienizacao-carga`** (pode começar junto com a montagem) -> gate: `regras_limpeza_aprovadas`.
+5. **F5 `worksales-execucao-assistida` (importar)** -> gate: `piloto_aprovado`. Quem importa é o cliente, no módulo de importação; o assistente prepara as planilhas e confere cada lote.
+6. **F7 `worksales-validacao-golive`** -> gates: `go_nogo`, `hipercare_encerrado`, `receita_liquida_definida`, `renovacao_expansao_configurada`, `governanca_semanas_1_4_cumprida`, `crm_antigo_desligavel`.
 
 ### Frentes paralelas
 - **F6 `worksales-canais-coexistencia`:** inventário cedo, religamento por último. Gate: `historico_mensagens_decidido`.

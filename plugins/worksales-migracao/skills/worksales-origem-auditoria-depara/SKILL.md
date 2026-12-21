@@ -8,7 +8,7 @@ description: 'Faz o raio-x dos dados do CRM antigo (exports ou conexão de leitu
 > **Plataforma: ChatGPT.** Onde esta skill mandar criar ou atualizar arquivos em `clientes/<cliente>/` (como o `00-estado.yaml`), gere o arquivo e entregue para o cliente baixar, pedindo que ele o guarde nos arquivos do projeto do ChatGPT dedicado à migração. Para retomar ("onde paramos?"), leia o `00-estado.yaml` dos arquivos do projeto ou peça que o cliente anexe a versão mais recente. Detalhes em `worksales-migracao-orquestrador/references/estado-no-chatgpt.md`.
 
 ## Como conduzir a conversa
-**Onde estamos:** Etapa 3 · Raio-x do sistema antigo.
+**Onde estamos:** Etapa 3 · Fazer o de/para.
 
 **Abra assim:** "Agora vamos olhar o que existe no seu sistema antigo, só lendo, sem mudar nada lá. Vou te mostrar o que está sujo e, para cada coisa, propor um destino na casa nova: levar como está, transformar, guardar fora ou descartar."
 

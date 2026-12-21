@@ -8,7 +8,7 @@ description: 'Oferece modelos prontos de pipeline (vendas, onboarding, CS, cobra
 > **Plataforma: ChatGPT.** Onde esta skill mandar criar ou atualizar arquivos em `clientes/<cliente>/` (como o `00-estado.yaml`), gere o arquivo e entregue para o cliente baixar, pedindo que ele o guarde nos arquivos do projeto do ChatGPT dedicado à migração. Para retomar ("onde paramos?"), leia o `00-estado.yaml` dos arquivos do projeto ou peça que o cliente anexe a versão mais recente. Detalhes em `worksales-migracao-orquestrador/references/estado-no-chatgpt.md`.
 
 ## Como conduzir a conversa
-**Onde estamos:** Etapa 2 · Desenhar a casa nova (apoio).
+**Onde estamos:** Etapa 2 · Mapear a operação (apoio).
 
 **Abra assim:** "Tenho modelos prontos que funcionam para operações parecidas com a sua. Vou te mostrar o mais próximo e a gente ajusta ao seu jeito, em vez de começar do zero."
 

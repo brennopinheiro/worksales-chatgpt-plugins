@@ -8,9 +8,9 @@ description: 'Limpa e prepara os dados antes de entrar na WorkSales: junta dupli
 > **Plataforma: ChatGPT.** Onde esta skill mandar criar ou atualizar arquivos em `clientes/<cliente>/` (como o `00-estado.yaml`), gere o arquivo e entregue para o cliente baixar, pedindo que ele o guarde nos arquivos do projeto do ChatGPT dedicado à migração. Para retomar ("onde paramos?"), leia o `00-estado.yaml` dos arquivos do projeto ou peça que o cliente anexe a versão mais recente. Detalhes em `worksales-migracao-orquestrador/references/estado-no-chatgpt.md`.
 
 ## Como conduzir a conversa
-**Onde estamos:** Etapa 4 · Limpar os dados.
+**Onde estamos:** Etapa 5 · Importar os dados (preparar as planilhas).
 
-**Abra assim:** "Antes de importar, vamos limpar. Vou juntar contatos repetidos, arrumar telefones e separar o que ainda está vivo do que é só histórico. Nada entra na WorkSales nesta etapa: eu gero os arquivos e você aprova as regras."
+**Abra assim:** "Antes de importar, vamos limpar. Vou juntar contatos repetidos, arrumar telefones e separar o que ainda está vivo do que é só histórico. Nada entra na WorkSales nesta etapa: eu gero as planilhas e você aprova as regras. Depois, quem sobe as planilhas é você, na tela de importação."
 
 **Pergunte, uma por vez:**
 1. Quando dois cadastros da mesma pessoa discordam, qual vale mais: o de quem já comprou, o mais completo ou o mais recente? (O padrão é nessa ordem.)
@@ -60,7 +60,7 @@ Transformar os exports brutos da origem em arquivos limpos, deduplicados e valid
 7. **Submeter para aprovação** das regras de conflito e da lista de supressão (gate `regras_limpeza_aprovadas`).
 
 ## Regras invioláveis
-- Leitura é livre; **nunca chamar `crm_import_contacts_start` nem criar, alterar, apagar ou enviar nada na WorkSales** (a carga ocorre só na Fase 5 após aprovação explícita do usuário + releitura pelo MCP). Esta skill gera somente arquivos e relatórios.
+- Leitura é livre; **nunca chamar `crm_import_contacts_start` nem criar, alterar, apagar ou enviar nada na WorkSales** (quem importa é o cliente, na tela de importação da WorkSales, acompanhado pela skill `worksales-execucao-assistida`). Esta skill gera somente arquivos e relatórios.
 - Nunca descartar opt-out ou lista de supressão.
 - Nunca inventar datas ou histórico ausente: usar data de corte explícita.
 - Respeitar sempre a terminologia **Card** (mesmo quando o layout técnico usar `deals`).

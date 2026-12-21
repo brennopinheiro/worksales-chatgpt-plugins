@@ -1,30 +1,32 @@
 ---
 name: worksales-execucao-assistida
-description: 'Monta na conta WorkSales o que foi aprovado (pipelines, etapas, campos, motivos de perda) e carrega os dados em ondas seguras: 1 registro, piloto pequeno, carga total e o que entrou no último dia. Sempre mostra a prévia e espera o sim do cliente. Use quando o cliente disser "pode criar na WorkSales", "vamos importar", "subir os contatos", ou quando o desenho e os arquivos limpos estiverem aprovados.'
+description: 'Monta na conta WorkSales o que foi aprovado (pipelines, etapas, campos, motivos de perda) e acompanha a importação dos dados, que o próprio cliente faz na tela de importação da WorkSales, aos poucos: um teste pequeno, um piloto e depois o resto. Sempre mostra a prévia e espera o sim do cliente antes de criar estrutura. Use quando o cliente disser "pode criar na WorkSales", "vamos importar", "como eu subo os contatos", ou quando o desenho e os arquivos limpos estiverem aprovados.'
 ---
 
-# WorkSales Migração: Execução Assistida (v1.0)
+# WorkSales Migração: Execução Assistida (v1.1)
 
 > **Plataforma: ChatGPT.** Onde esta skill mandar criar ou atualizar arquivos em `clientes/<cliente>/` (como o `00-estado.yaml`), gere o arquivo e entregue para o cliente baixar, pedindo que ele o guarde nos arquivos do projeto do ChatGPT dedicado à migração. Para retomar ("onde paramos?"), leia o `00-estado.yaml` dos arquivos do projeto ou peça que o cliente anexe a versão mais recente. Detalhes em `worksales-migracao-orquestrador/references/estado-no-chatgpt.md`.
 
 ## Como conduzir a conversa
-**Onde estamos:** Etapa 5 · Montar e carregar.
+**Onde estamos:** Etapa 4 · Montar a WorkSales, e Etapa 5 · Importar os dados.
 
-**Abra assim:** "Agora sim vamos mexer na WorkSales. Primeiro monto a estrutura, depois testo com 1 contato, depois um grupo pequeno e só então todo mundo. A cada passo eu te mostro o que vou fazer e só sigo com o seu sim."
+**Abra assim (montar):** "Agora vamos montar a casa nova na WorkSales: pipelines, etapas, campos e motivos de perda. A cada bloco eu te mostro a prévia e só crio com o seu sim. Os dados entram depois, e quem sobe é você, na tela de importação."
+
+**Abra assim (importar):** "Os dados entram por último e aos poucos. Você sobe as planilhas na tela de importação da WorkSales: primeiro um teste pequeno, depois um piloto, depois o resto. Eu te entrego cada planilha pronta, digo o que escolher na tela e confiro o resultado com você."
 
 **Pergunte, uma por vez:**
-1. Confirma que as automações e disparos estão desligados durante a carga? (Assim ninguém recebe mensagem por engano.)
-2. Quem do time pode olhar o contato de teste na tela e me dizer se está certo?
+1. Confirma que as automações e disparos estão desligados durante a importação? (Assim ninguém recebe mensagem por engano.)
+2. Quem do seu time vai subir as planilhas? Precisa ser dono ou administrador da conta WorkSales.
 3. Qual é a data e hora do corte? (Tudo que entrar no sistema antigo depois disso vai no último lote.)
 
-**Quem decide:** O cliente aprova cada prévia e o resultado do piloto. O CS acompanha na call o teste de 1 registro e o piloto, e confere os números com o cliente.
+**Quem decide e quem faz:** O cliente aprova cada prévia de estrutura e **sobe os dados na tela de importação**. O assistente prepara as planilhas e confere cada lote. O especialista em migração valida as planilhas e acompanha o piloto na call.
 
 **Traduza os termos quando aparecerem:**
 - **Prévia**: o resumo do que vai mudar, antes de mudar.
 - **Piloto**: um grupo de 50 a 200 registros, incluindo os casos mais difíceis, para testar antes do todo.
 - **Delta**: o que entrou no sistema antigo entre o corte e a virada.
 
-**Feche assim:** Após cada onda, diga o que entrou, o que ficou de fora e por quê, em números, e qual é a próxima onda.
+**Feche assim:** Depois de cada lote, diga o que entrou, o que ficou de fora e por quê, em números, e qual é o próximo lote.
 
 ### Regras de conversa (valem em toda a jornada)
 - **Chave, token ou senha nunca passam pelo chat.** Se o cliente colar uma, não use nem teste: avise que ela ficou exposta, peça para revogar e gerar outra, e ofereça o conector com login (botão Conectar) ou a exportação em planilha. Chave de API nunca entra nesta conversa: só o time técnico da WorkSales usa chave, fora do ChatGPT.
@@ -40,39 +42,44 @@ description: 'Monta na conta WorkSales o que foi aprovado (pipelines, etapas, ca
 As regras completas, exemplos e exceções estão na skill `worksales-playbook-crm`. Antes de decidir ou explicar algo desta etapa, abra nela: `references/cap15-migracao.md`, `references/cap14-checklist-implantacao.md`, `references/cap03-regras-colunas.md`, `references/cap07-ciclo-de-vida.md`. Se um resumo desta skill divergir do playbook, vale o playbook.
 
 ## Objetivo e quando usar
-Criar a estrutura aprovada na WorkSales via MCP (sempre com prévia, aprovação explícita e releitura de prova) e conduzir a carga de dados em ondas seguras (1 registro -> piloto -> carga total -> delta da virada). Use na Fase 5, após `planta_aprovada` e `regras_limpeza_aprovadas`.
+Duas partes, nesta ordem:
+1. **Montar a WorkSales (Etapa 4):** criar a estrutura aprovada via MCP, sempre com prévia, aprovação explícita e releitura de prova. Times, canais e modelos de mensagem seguem as frentes paralelas (`worksales-canais-coexistencia` e `worksales-migracao-templates-whatsapp`) e precisam estar prontos antes da importação.
+2. **Importar os dados (Etapa 5):** **quem importa é o cliente, no módulo de importação da WorkSales (menu Importações).** O assistente entrega as planilhas prontas, orienta o que escolher na tela, acompanha cada lote em modo leitura e confere o resultado. Use após `planta_aprovada`, `estrutura_criada` e `regras_limpeza_aprovadas`.
 
 ## Pré-requisitos e entradas
-- `01-planta-casa-nova/` aprovada, `04-carga/` e `04-carga/manifesto-carga.yaml`.
+- `01-planta-casa-nova/` aprovada, `04-carga/` com as planilhas e `04-carga/manifesto-carga.yaml`.
 - Confirmação verificada de que todas as automações, sequências, campanhas e agentes estão **desligados**.
 - Export de backup do estado atual da conta WorkSales de destino salvo em `05-execucao/`.
 
 ## Passo a passo executável
-1. **Checklist pré-carga:** consultar `worksales_painel_consultar` (`list_automations`) e `crm_data_export` para provar automações desligadas e guardar backup do destino.
+1. **Checklist antes de montar:** consultar `worksales_painel_consultar` (`list_automations`) e `crm_data_export` para provar automações desligadas e guardar backup do destino.
 2. **Criar estrutura antes dos dados (uma prévia por bloco, com ok explícito):**
    - Pastas e pipelines: `crm_pipeline_folder_save`, `crm_pipeline_structure_save`, `crm_pipeline_stages_propose` (conferindo `journey_stage` sem `pagamento` e sem regressão).
    - Motivos de perda: `crm_loss_reason_create`.
    - Campos personalizados de Contato e de Card: `crm_custom_field_create` (`entity_type: "contact"` ou `"deal"`) e `crm_custom_field_save`.
    - Distribuição (somente se aprovada na planta): `crm_distribution_pipeline_save` e `crm_distribution_team_rules_save`.
 3. **Reler tudo pelo MCP para provar que ficou como pedido:** chamar `crm_pipeline_read`, `crm_pipeline_setup_read`, `crm_account_catalog_read` e `worksales_painel_consultar` (`field_catalog_context`). Comparar item a item com a planta e fechar o gate `estrutura_criada`.
-4. **Teste de 1 registro:** carregar 1 contato + 1 Card completo (via `crm_import_contacts_start` ou importação em massa `crm_import` do painel com `preview-contacts`) e conferir cada campo, vínculo e etapa na tela.
-5. **Piloto (50 a 200 registros com casos feios):** rodar piloto cobrindo duplicado, sem dono, cliente que também é lead e grafia atípica. Acompanhar via `crm_import_read`, registrar linhas ignoradas/erros em `05-execucao/log-execucao.md` e fechar gate `piloto_aprovado`.
-6. **Carga total em lote na ordem:** Empresas (se houver) -> Contatos -> Privacidade/opt-outs (`crm_contact_privacy`) -> Cards -> Tarefas futuras -> Histórico/Mensagens. Nunca migrar registro a registro em volume.
-7. **Delta da virada:** rodar o lote final com o que entrou na origem entre o corte e o Dia D.
+4. **Conferir que times, canais e modelos de mensagem estão prontos** (frentes A e B) antes de liberar a importação.
+5. **Teste pequeno, feito pelo cliente:** entregar a planilha de teste (1 contato com 1 card completo, ou poucas linhas) e o roteiro da tela: menu Importações, tipo de importação, arquivo, correspondência de colunas, regra para contatos existentes (`preserve` por padrão) e pipeline/etapa quando houver cards. Depois que o cliente importar, ler o resultado com `crm_import_read` e conferir na tela, com o cliente, cada campo, vínculo e etapa.
+6. **Piloto (50 a 200 registros com casos feios), feito pelo cliente:** mesma rotina, cobrindo duplicado, sem dono, cliente que também é lead e grafia atípica. Ler erros e linhas ignoradas com `crm_import_read`, registrar em `05-execucao/log-execucao.md`, propor a correção na planilha e fechar o gate `piloto_aprovado`.
+7. **Restante em lotes, feito pelo cliente, na ordem:** Empresas (se houver) → Contatos → lista de quem não quer receber mensagens (privacidade nativa) → Cards → Tarefas futuras → Histórico/Mensagens. Um lote por vez, conferido antes do próximo.
+8. **Delta da virada:** o cliente sobe o lote final com o que entrou na origem entre o corte e o Dia D.
 
 ## Regras invioláveis
+- **A importação de dados é do cliente, pela tela de importação da WorkSales. Nunca importar dados pelo MCP**: não chamar `crm_import_contacts_start` nem operações de escrita do painel `crm_import`, mesmo que o cliente peça. Se pedir, explique que pela tela ele vê o arquivo, escolhe as colunas e acompanha os erros, e que os dados dos clientes dele não precisam passar pela conversa.
 - **Leitura é livre; NUNCA chamar `worksales_confirmar` ou `worksales_painel_confirmar` sem aprovação explícita do usuário para aquela prévia específica.**
-- Sempre reler pelo MCP após cada mudança aplicada para comprovar o resultado.
+- Sempre reler pelo MCP após cada mudança de estrutura para comprovar o resultado.
 - Nunca usar `worksales_painel_consultar` com `command` de escrita em `tag_organization`, `tag_categories`, `tag_naming`, `form_themes` ou `form_folders`.
 - Nunca usar `remove_unlisted` em `crm_pipeline_structure_save` sem aprovação específica.
-- Nenhuma automação, sequência, campanha ou mensagem ativa durante a carga.
+- Nenhuma automação, sequência, campanha ou mensagem ativa durante a importação.
 
 ## Critérios de aceite (Definition of Done)
 - Cliente recebeu o resumo desta etapa em linguagem simples e sabe qual é o próximo passo.
-- Backup pré-carga salvo e automações confirmadas desligadas.
+- Backup salvo e automações confirmadas desligadas.
 - Estrutura criada, relida pelo MCP e idêntica à planta (gate `estrutura_criada`).
-- Teste de 1 registro e piloto validados (gate `piloto_aprovado`).
-- Carga total e delta concluídos com `05-execucao/log-execucao.md`, ids de importação e relatório de linhas ignoradas salvos.
+- Times, canais e modelos de mensagem prontos antes da importação.
+- Teste pequeno e piloto importados pelo cliente e conferidos (gate `piloto_aprovado`).
+- Lotes restantes e delta importados pelo cliente, com `05-execucao/log-execucao.md`, ids de importação e relatório de linhas ignoradas salvos.
 
 ## Próxima skill recomendada
-- Após o piloto e após a carga total: `worksales-validacao-golive` (2.7).
+- Após o piloto e após o último lote: `worksales-validacao-golive` (2.7).

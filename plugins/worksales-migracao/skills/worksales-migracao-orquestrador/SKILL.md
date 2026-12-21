@@ -21,10 +21,10 @@ Esta skill é a recepção do projeto. O cliente geralmente não sabe o que é p
 **Mapa da jornada (mostre sempre assim, marcando a etapa atual com ▶ e as concluídas com ✓):**
 ```
 1. Preparar e conectar
-2. Desenhar a casa nova
-3. Raio-x do sistema antigo
-4. Limpar os dados
-5. Montar e carregar na WorkSales
+2. Mapear a operação
+3. Fazer o de/para
+4. Montar a WorkSales (estrutura, times, canais e modelos de mensagem)
+5. Importar os dados (o cliente sobe na tela de importação, aos poucos)
 6. Virar a chave
 7. Primeiras semanas
 Em paralelo: A Canais e WhatsApp · B Modelos de mensagem do WhatsApp · C Formulários · D Automações e robôs · E Agentes de IA

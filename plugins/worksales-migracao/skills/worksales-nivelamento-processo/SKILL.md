@@ -8,7 +8,7 @@ description: 'Desenha com o cliente como a operação comercial vai funcionar na
 > **Plataforma: ChatGPT.** Onde esta skill mandar criar ou atualizar arquivos em `clientes/<cliente>/` (como o `00-estado.yaml`), gere o arquivo e entregue para o cliente baixar, pedindo que ele o guarde nos arquivos do projeto do ChatGPT dedicado à migração. Para retomar ("onde paramos?"), leia o `00-estado.yaml` dos arquivos do projeto ou peça que o cliente anexe a versão mais recente. Detalhes em `worksales-migracao-orquestrador/references/estado-no-chatgpt.md`.
 
 ## Como conduzir a conversa
-**Onde estamos:** Etapa 2 · Desenhar a casa nova.
+**Onde estamos:** Etapa 2 · Mapear a operação.
 
 **Abra assim:** "Antes de levar qualquer dado, vamos desenhar como o seu comercial funciona hoje de verdade. É como planejar a casa nova antes da mudança: assim a bagunça do sistema antigo não vem junto. Leva umas 2 conversas e no fim você aprova o desenho."
 
