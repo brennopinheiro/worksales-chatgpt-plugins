@@ -31,4 +31,5 @@ Fazer uma leitura pequena: `get_crm_panel` (lista os funis). Leu: 🟢. Erro 401
 - **Na migração, use só ferramentas que começam com `get_`.** Nunca chame `post_`, `put_` ou `delete_` no Front: elas criam, alteram, apagam e mandam mensagem de verdade.
 - Leia paginado, com páginas pequenas no teste. O limite da API é de cerca de 1000 chamadas a cada 5 minutos por conta.
 - Diferenças do Front: contato não tem dono (o dono vem da carteira); não há produto nem empresa (produto, se existir, é um campo do card); funis `MANAGEMENT` são de atendimento, não de vendas.
+- **Painéis "Minhas tarefas" ficam fora.** O Front cria um para cada usuário; são listas pessoais, não funis. Não entram no de/para nem nas planilhas, e não contam no total de funis que você mostra ao cliente. Diga só quantos foram deixados de fora.
 - Salve o que leu em `clientes/<slug>/02-origem/` como CSV datado, igual a um export, para o de/para e as planilhas de importação.

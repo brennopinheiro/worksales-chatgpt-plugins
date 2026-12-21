@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "worksales-migracao",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Guia o cliente, passo a passo e em português simples, na migração do CRM antigo para a WorkSales, com o Playbook de CRM WorkSales e o conector da WorkSales.",
   "author": {
     "name": "Brenno Pinheiro",
