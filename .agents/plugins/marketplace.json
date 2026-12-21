@@ -1,0 +1,20 @@
+{
+  "name": "worksales",
+  "interface": {
+    "displayName": "WorkSales"
+  },
+  "plugins": [
+    {
+      "name": "worksales-migracao",
+      "source": {
+        "source": "local",
+        "path": "./plugins/worksales-migracao"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
