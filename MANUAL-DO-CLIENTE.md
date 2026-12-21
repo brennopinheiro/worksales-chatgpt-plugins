@@ -1,76 +1,115 @@
-# Manual do cliente · Migração para a WorkSales com o ChatGPT
+# Manual do cliente · Migração para a WorkSales com o ChatGPT e o Codex
 
-Este manual mostra como instalar o assistente de migração da WorkSales no ChatGPT e começar a usar. Leva uns 15 minutos.
+Este manual mostra, passo a passo, como instalar o assistente de migração da WorkSales. Leva uns 15 minutos. Faça um passo de cada vez.
 
-> Usa o Claude também, ou só ele? Veja o [Guia de instalação](https://github.com/brennopinheiro/worksales-chatgpt-plugins/blob/main/GUIA-DE-INSTALACAO.md).
+> Usa o Claude? Veja o [Guia de instalação](https://github.com/brennopinheiro/worksales-chatgpt-plugins/blob/main/GUIA-DE-INSTALACAO.md).
 
-## O que você ganha
+## O que o assistente faz
 
-Um assistente que conduz a mudança do seu CRM atual para a WorkSales, em português simples e uma pergunta por vez. Ele desenha com você a operação, lê o sistema antigo, limpa os dados e monta tudo na WorkSales, **sempre mostrando uma prévia antes e esperando o seu "sim"**.
+Ele leva o seu CRM atual para a WorkSales, conversando com você em português simples, uma pergunta por vez. Desenha com você a operação, lê o sistema antigo, limpa os dados, monta tudo na WorkSales **sempre com uma prévia e o seu "sim"** e prepara as planilhas para você subir na tela de importação.
+
+## Qual usar: Codex ou ChatGPT?
+
+|                       | Codex (recomendado)          | ChatGPT no navegador                                         |
+| --------------------- | ---------------------------- | ------------------------------------------------------------ |
+| Onde fica o andamento | Numa pasta do seu computador | Num projeto do ChatGPT, com arquivos que você baixa e guarda |
+| Lê o Front direto     | Sim, com a chave do Front    | Não, use planilha                                            |
 
 ## Antes de começar
 
-- [ ] ChatGPT com acesso a **Plugins**. Em contas de empresa (Business ou Enterprise), o administrador precisa liberar plugins.
-- [ ] Seu login da WorkSales. De preferência de administrador.
-- [ ] Acesso ao seu sistema atual (HubSpot, RD Station, Pipedrive, planilha...) ou os dados exportados em planilha.
+- [ ] O seu login da WorkSales, de preferência de administrador.
+- [ ] O nome do sistema que você usa hoje (Front, HubSpot, RD Station, Pipedrive, Kommo, planilha...).
+- [ ] **No Codex:** uma pasta nova no computador só para a migração. Exemplo: `Migração WorkSales`.
+- [ ] **Conta de empresa (Business ou Enterprise):** o administrador precisa liberar plugins.
 
-## Passo 1 · Instalar o plugin
+## Passo 1 · Instalar o assistente
 
-1. No ChatGPT, abra **Plugins** e procure **WorkSales Migração**. Se ele não aparecer, o seu especialista WorkSales envia o caminho de instalação.
+**No Codex:**
+
+1. Abra o Codex na pasta `Migração WorkSales`.
+2. No terminal, rode: `codex plugin marketplace add brennopinheiro/worksales-chatgpt-plugins`
+3. Instale o **worksales-migracao** em **Plugins**.
+
+**No ChatGPT:**
+
+1. Abra **Plugins** e procure **WorkSales Migração**. Se não aparecer, o seu especialista WorkSales envia o caminho.
 2. Clique em **Instalar**.
-
-> Conta de empresa: se o plugin não aparecer, peça ao administrador do ChatGPT para liberar o **WorkSales Migração** no workspace.
 
 ## Passo 2 · Conectar a WorkSales
 
-Ao instalar, o ChatGPT pede para conectar a WorkSales. Entre com o seu login da WorkSales e autorize. Você não copia nenhuma chave.
+Ao instalar, ele pede para conectar a WorkSales. Entre com o seu login e autorize. Você não copia nenhuma chave.
 
 Se pulou essa parte: abra **Plugins**, entre em **WorkSales Migração** e clique em **Conectar**.
 
-## Passo 3 · Criar um projeto para a migração
+## Passo 3 · Conectar o seu sistema antigo
 
-No ChatGPT, o andamento da migração fica num projeto.
+Veja na tabela da seção **"Como conectar o seu sistema antigo"**, mais abaixo, qual é o caminho do seu sistema.
+
+**Vem do Front (wts.chat, Helena)?** No Codex, o conector já vem no assistente. Só falta a chave:
+
+1. No Front, vá em **Configurações > Integrações** e gere um token. Ele começa com `pn_`.
+2. Peça ao seu técnico para guardar o token na variável de ambiente `FRONT_API_TOKEN` do computador.
+3. Feche e abra o Codex.
+
+No ChatGPT pelo navegador, use a exportação em planilha.
+
+> **Nunca cole a chave na conversa.**
+
+## Passo 4 · Só no ChatGPT: criar um projeto
 
 1. Crie um **projeto novo** com o nome `Migração WorkSales · [sua empresa]`.
 2. Abra **todas** as conversas da migração dentro dele.
-3. Quando o assistente entregar um arquivo (como o `00-estado.yaml`, que guarda onde vocês pararam), **baixe e adicione aos arquivos do projeto**, no lugar da versão anterior.
+3. Quando o assistente entregar um arquivo (como o `00-estado.yaml`), **baixe e adicione aos arquivos do projeto**, no lugar da versão anterior.
 
-## Passo 4 · Testar as conexões
+## Passo 5 · Testar
 
-Dentro do projeto, escreva **"testar conexões"**. O assistente responde com um sinal para cada item:
+Escreva **testar conexões**. O assistente responde com um sinal para cada item:
 
-- 🟢 **Verde:** tudo certo, pode seguir.
-- 🟡 **Amarelo:** conectou, mas falta algo. Ele diz o que ajustar.
+- 🟢 **Verde:** tudo certo.
+- 🟡 **Amarelo:** falta um detalhe. Ele diz qual.
 - 🔴 **Vermelho:** não conectou. Ele mostra o caminho mais simples.
 
 O teste só lê. Nada muda na WorkSales nem no seu sistema antigo.
 
-## Passo 5 · Começar
+## Passo 6 · Começar
 
-Escreva **"quero começar minha migração para a WorkSales"**. Para retomar outro dia, abra o projeto e escreva **"onde paramos?"**.
+Escreva **quero começar minha migração para a WorkSales**. Para retomar outro dia: **onde paramos?**.
 
-Quer só levar a operação do jeito que está hoje, sem redesenhar? Escreva **"quero importar do jeito que está"**: o assistente faz um de/para simplificado e prepara as planilhas para você subir.
+Quer só levar a operação do jeito que está hoje, sem redesenhar? Escreva **quero importar do jeito que está**.
 
-Vem do Front CRM (wts.chat, Helena)? No Codex, o assistente lê o Front direto se o token do Front estiver na variável de ambiente `FRONT_API_TOKEN` (peça ajuda ao técnico). No ChatGPT pelo navegador, use a exportação em planilha. Nunca cole a chave no chat.
+## Como conectar o seu sistema antigo
 
-## Como o assistente lê o seu sistema antigo
+Primeiro, ache o seu sistema na tabela. Depois siga a coluna **O que fazer**.
 
-- **Conector com login:** se o seu sistema tiver plugin ou app no ChatGPT, conecte com um usuário **só de leitura**.
-- **Planilha:** exporte contatos, negócios (com etapa, valor e dono), pipelines e etapas, campos personalizados, tags e a lista de quem não quer receber mensagens. Anexe os arquivos no projeto, sem editar.
+| Seu sistema | Tem conector? | O que fazer |
+| --- | --- | --- |
+| **Front** (wts.chat, Helena) | Sim, só no Codex | Siga o Passo 3 acima. No ChatGPT pelo navegador, use a planilha. |
+| **HubSpot** | Sim, oficial | Abra [o HubSpot no ChatGPT](https://chatgpt.com/plugins/hubspot), clique em **Conectar** e entre com a sua conta. Um Super Admin do HubSpot instala primeiro. [Ajuda](https://knowledge.hubspot.com/integrations/connect-your-hubspot-account-to-chatgpt) |
+| **Pipedrive** | Sim, oficial | Abra [o Pipedrive no ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ad0b95f0a5481919d299d60b62ece32) e clique em **Conectar**. [Ajuda](https://support.pipedrive.com/article/mcp-chatgpt) |
+| **ActiveCampaign** | Sim, oficial | Siga [o passo a passo do ActiveCampaign](https://developers.activecampaign.com/page/connect-chatGPT). Precisa ser administrador. |
+| **Salesforce** | Sim, oficial | Procure **Salesforce** em Plugins e clique em **Conectar**. |
+| **RD Station** (CRM ou Marketing) | Sim, oficial, mas não tem botão pronto | Siga [o passo a passo da RD Station](https://www.rdstation.com/inteligencia-artificial/chatgpt/). Se travar, use a planilha. |
+| **Zoho CRM, Bitrix24** | Oficial, mas só com configuração técnica | Peça ajuda ao técnico ou use a planilha. |
+| **Kommo, Clint, Datacrazy, Ploomes, Agendor, PipeRun, Moskit, Nectar** ou outro | Não tem conector oficial | Use a **planilha** (abaixo). |
+
+> Use sempre um usuário que **só lê**, se o seu sistema permitir. Alguns conectores pedem plano pago do ChatGPT.
+
+**Planilha (serve para qualquer sistema):** exporte do seu sistema os contatos, os negócios (com etapa, valor e dono), os funis e etapas, os campos personalizados, as etiquetas e a lista de quem não quer receber mensagens. No Codex, coloque os arquivos na pasta da migração; no ChatGPT, anexe no projeto. Sem editar.
 
 ## As 3 regras de ouro de segurança
 
-1. **Nunca cole senha ou chave na conversa.** Se colar sem querer, apague essa chave no sistema de origem e gere outra.
+1. **Nunca cole senha ou chave na conversa.** Se colar sem querer, apague essa chave no sistema antigo e gere outra.
 2. **No sistema antigo, só permissão de leitura.**
 3. **Depois da virada, desconecte o que foi temporário.**
 
 ## Problemas comuns
 
-| O que aconteceu                              | O que fazer                                                                                                  |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Não encontro Plugins ou o WorkSales Migração | Conta de empresa: peça ao administrador do ChatGPT para liberar.                                             |
-| O teste deu vermelho na WorkSales            | Em Plugins > WorkSales Migração, clique em Conectar e entre na conta certa.                                  |
-| O assistente não lembra onde paramos         | Abra a conversa dentro do projeto e confira se o `00-estado.yaml` mais recente está nos arquivos do projeto. |
-| Colei uma chave no chat                      | Revogue a chave no sistema de origem, gere outra e use o conector ou a planilha.                             |
+| O que aconteceu                              | O que fazer                                                                                                              |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Não encontro Plugins ou o WorkSales Migração | Conta de empresa: peça ao administrador do ChatGPT para liberar.                                                         |
+| O teste deu vermelho na WorkSales            | Em Plugins > WorkSales Migração, clique em Conectar e entre na conta certa.                                              |
+| O teste deu amarelo no Front                 | A chave está errada ou vencida, ou o Codex não foi reaberto. Gere outra e repita o Passo 3.                              |
+| O assistente não lembra onde paramos         | No Codex, abra a mesma pasta. No ChatGPT, abra o projeto e confira se o `00-estado.yaml` mais recente está nos arquivos. |
+| Colei uma chave no chat                      | Apague a chave no sistema antigo, gere outra e use o caminho certo ou a planilha.                                        |
 
 Dúvidas: fale com o seu especialista WorkSales.

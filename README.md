@@ -1,15 +1,19 @@
-# WorkSales Migração para o ChatGPT
+# WorkSales Migração para o ChatGPT e o Codex
 
-Plugin que guia o cliente, passo a passo e em português simples, na migração do CRM antigo para a WorkSales. Traz 15 skills (jornada de migração + Playbook de CRM WorkSales v6, de Brenno Pinheiro) e o conector da WorkSales (`https://hub.worksales.app/mcp`, login por OAuth).
+Plugin que guia o cliente, passo a passo e em português simples, na migração do CRM antigo para a WorkSales. Traz 16 skills (jornada de migração, caminho rápido "importar como está" e o Playbook de CRM WorkSales v6, de Brenno Pinheiro) e dois conectores:
+
+| Conector                     | Endereço                              | Como entra                                                          |
+| ---------------------------- | ------------------------------------- | ------------------------------------------------------------------- |
+| WorkSales                    | `https://hub.worksales.app/mcp`       | Login da WorkSales (OAuth), botão Conectar                          |
+| Front CRM (wts.chat, Helena) | `https://mcp-front.worksales.app/mcp` | Só no Codex: chave do Front na variável `FRONT_API_TOKEN`. Opcional |
 
 ## Instalar
 
-**Usa o Claude e o ChatGPT, ou ainda está escolhendo?** Veja o [Guia de instalação](GUIA-DE-INSTALACAO.md), com os dois lado a lado.
+Passo a passo para leigos: [Manual do cliente](MANUAL-DO-CLIENTE.md). Claude e ChatGPT lado a lado: [Guia de instalação](GUIA-DE-INSTALACAO.md).
 
+- **Codex (recomendado), numa pasta só para a migração:** `codex plugin marketplace add brennopinheiro/worksales-chatgpt-plugins`, depois instale o **worksales-migracao** em Plugins.
 - **ChatGPT:** em Plugins, procure **WorkSales Migração**, instale e conecte a WorkSales.
-- **ChatGPT desktop e Codex (pelo repositório):** `codex plugin marketplace add brennopinheiro/worksales-chatgpt-plugins`, depois instale o **worksales-migracao** em Plugins.
-
-Passo a passo completo: [MANUAL-DO-CLIENTE.md](MANUAL-DO-CLIENTE.md).
 
 ## Licença
+
 Todos os direitos reservados. Veja `LICENSE`.
