@@ -20,7 +20,7 @@ description: 'Caminho rápido: leva a operação do cliente para a WorkSales do 
 **Abra assim:** "Combinado: vamos levar sua operação do jeito que ela está hoje. Os mesmos pipelines, etapas, campos e tags, com os mesmos nomes. Eu só arrumo o mínimo para a importação funcionar e preparo as planilhas para você subir. Melhorar a estrutura fica para depois, quando você quiser."
 
 **Pergunte, uma por vez:**
-1. Pode me mandar os exports do sistema atual? O comum é uma planilha de contatos e uma de negócios. Se tiver a lista de quem não quer receber mensagens, mande também.
+1. Pode me mandar os exports do sistema atual? (Se vier do Front CRM com o token configurado no Codex, eu leio direto e você não precisa exportar.) O comum é uma planilha de contatos e uma de negócios. Se tiver a lista de quem não quer receber mensagens, mande também.
 2. Os nomes ficam exatamente iguais aos de hoje? (O padrão é sim. Se quiser corrigir só um erro de digitação, me diga qual.)
 3. As automações e disparos da WorkSales estão desligados durante a importação?
 4. Quem vai subir as planilhas? Precisa ser dono ou administrador da conta WorkSales.
@@ -56,7 +56,7 @@ Levar a operação atual para a WorkSales sem nivelar pelo método do Playbook. 
 
 ## Passo a passo executável
 1. **Conexões:** se ainda não foram testadas, chame `worksales-migracao-setup`.
-2. **Ler os exports e o destino (somente leitura):** listar pipelines, etapas, campos, tags, responsáveis e volumes da origem. Ler na WorkSales o que já existe (`crm_pipeline_read`, `crm_account_catalog_read`, `worksales_painel_consultar` com `field_catalog_context`) para não duplicar.
+2. **Ler os exports e o destino (somente leitura):** no Front CRM com o conector ligado, ler direto só com ferramentas `get_` (ver `worksales-migracao-setup/references/origem-front-crm.md`). listar pipelines, etapas, campos, tags, responsáveis e volumes da origem. Ler na WorkSales o que já existe (`crm_pipeline_read`, `crm_account_catalog_read`, `worksales_painel_consultar` com `field_catalog_context`) para não duplicar.
 3. **De/para simplificado (`03-depara-simples.csv`):** uma linha por item, com as colunas `tipo;nome_origem;nome_worksales;situacao;observacao` (`tipo` = pipeline, etapa, campo, tag ou responsável; `situacao` = criar, já existe ou vira situação do card). O padrão é `nome_worksales` igual a `nome_origem`. Mostre em tabela curta, peça um "sim" único e registre o gate `depara_simples_aprovado`.
 4. **Montar igual (uma prévia por bloco, com ok explícito):** pipelines e etapas com `crm_pipeline_structure_save` / `crm_pipeline_stages_propose`; campos com `crm_custom_field_create`; motivos de perda que já existiam com `crm_loss_reason_create`. Com muitos campos ou tags, a alternativa é entregar `modelo-fields.csv` e `modelo-tags.csv` preenchidos para o cliente importar pela tela (tipos Campos personalizados e Tags). Reler tudo e fechar `estrutura_criada`.
 5. **Preparar as planilhas:** usar o cabeçalho exato dos modelos em `assets/modelos-importacao/` da skill `worksales-higienizacao-carga` e as regras de formato de `references/regras-dedup-e-layouts.md` dessa skill (ponto e vírgula, aspas, datas ISO com fuso, `source_pipeline`/`source_stage` com o nome exato já criado). Separar em teste pequeno, piloto (50 a 200) e restante. Salvar em `04-carga/` e registrar contagens esperadas em `04-carga/manifesto-carga.yaml`.

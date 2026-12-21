@@ -20,6 +20,13 @@
           }
         }
       }
+    },
+    "front-crm": {
+      "type": "streamable-http",
+      "url": "https://mcp-front.worksales.app/mcp",
+      "headers": {
+        "Authorization": "Bearer ${FRONT_API_TOKEN}"
+      }
     }
   }
 }

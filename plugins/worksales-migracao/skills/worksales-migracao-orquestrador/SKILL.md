@@ -18,6 +18,7 @@ Esta skill é a recepção do projeto. O cliente geralmente não sabe o que é p
    - **Caminho completo (recomendado):** redesenhar a operação com o método do Playbook antes de importar. Leva mais conversa e deixa a WorkSales organizada desde o primeiro dia.
    - **Caminho rápido:** importar do jeito que está hoje, com os mesmos nomes, e melhorar com o tempo. Use a skill `worksales-importacao-direta`, que tem um mapa próprio de 5 etapas.
    Registre a escolha em `caminho` no estado do projeto. O cliente pode trocar do rápido para o completo a qualquer momento.
+   Se o sistema de hoje for o **Front CRM** (wts.chat, Helena), diga que o plugin já lê o Front direto, sem exportar planilha, no Codex, depois que o token estiver na variável `FRONT_API_TOKEN`; no ChatGPT pelo navegador, pela planilha (passo a passo em `worksales-migracao-setup/references/origem-front-crm.md`).
 5. No caminho completo, mostre o mapa da jornada (abaixo) com a etapa atual marcada e diga qual é o próximo passo e quanto tempo costuma levar.
 
 **Projeto em andamento ("onde paramos?"):** leia o estado do projeto (inclusive `caminho`: no rápido, use o mapa da skill `worksales-importacao-direta`) e responda com o mapa, as aprovações pendentes (em palavras simples, com quem precisa aprovar) e uma única recomendação de próximo passo.

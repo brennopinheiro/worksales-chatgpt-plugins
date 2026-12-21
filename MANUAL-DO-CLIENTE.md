@@ -51,6 +51,8 @@ Escreva **"quero começar minha migração para a WorkSales"**. Para retomar out
 
 Quer só levar a operação do jeito que está hoje, sem redesenhar? Escreva **"quero importar do jeito que está"**: o assistente faz um de/para simplificado e prepara as planilhas para você subir.
 
+Vem do Front CRM (wts.chat, Helena)? No Codex, o assistente lê o Front direto se o token do Front estiver na variável de ambiente `FRONT_API_TOKEN` (peça ajuda ao técnico). No ChatGPT pelo navegador, use a exportação em planilha. Nunca cole a chave no chat.
+
 ## Como o assistente lê o seu sistema antigo
 
 - **Conector com login:** se o seu sistema tiver plugin ou app no ChatGPT, conecte com um usuário **só de leitura**.

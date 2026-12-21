@@ -11,6 +11,7 @@ Regra: conector oficial com login substitui a chave de API. Na migração, a ori
 | Typeform | MCP oficial | Recurso não coberto pelo MCP | Export das respostas em CSV |
 | Tally | MCP oficial (beta), `https://api.tally.so/mcp`, OAuth | API key quando o host não suportar OAuth | Export das respostas |
 | Meta / WhatsApp | WhatsApp Business Tools MCP, `https://mcp.facebook.com/whatsapp_business_tools`, OAuth | Token de System User com permissão mínima | Export do catálogo de templates |
+| Front CRM (wts.chat, Helena) | Já vem no plugin: no Codex, token em `FRONT_API_TOKEN`. Ver `origem-front-crm.md` | Mesmo token, na variável `FRONT_API_TOKEN` | Export de contatos e cards |
 | Outro CRM ou planilha | Verificar se há plugin ou app no diretório de plugins do ChatGPT | Avaliar com o técnico | Export de contatos, negócios, etapas, campos e tags |
 
 ## Exports mínimos pedidos no Caminho C
