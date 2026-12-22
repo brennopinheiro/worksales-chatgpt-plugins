@@ -5,7 +5,7 @@ description: 'Audita os modelos de mensagem do WhatsApp oficial (templates) da c
 
 # WorkSales Migração: Templates de WhatsApp (API Oficial) (v1.1)
 
-> **Plataforma: ChatGPT.** Onde esta skill mandar criar ou atualizar arquivos em `clientes/<cliente>/` (como o `00-estado.yaml`), gere o arquivo e entregue para o cliente baixar, pedindo que ele o guarde nos arquivos do projeto do ChatGPT dedicado à migração. Para retomar ("onde paramos?"), leia o `00-estado.yaml` dos arquivos do projeto ou peça que o cliente anexe a versão mais recente. Detalhes em `worksales-migracao-orquestrador/references/estado-no-chatgpt.md`.
+> **Plataforma: Codex.** A migração roda no Codex (app ou terminal), no computador, com a pasta `migracao_worksales` aberta. Se a conversa estiver no ChatGPT pelo navegador, sem acesso a arquivos do computador, pare e oriente o cliente a instalar o Codex (manual do cliente). A chave do sistema antigo fica numa variável de ambiente que o próprio cliente cria.
 
 ## Como conduzir a conversa
 **Onde estamos:** Frente paralela B · Modelos de mensagem do WhatsApp.
@@ -26,13 +26,15 @@ description: 'Audita os modelos de mensagem do WhatsApp oficial (templates) da c
 **Feche assim:** Mostre o placar: quantos modelos ficam, quantos foram enviados e quantos já estão aprovados. Avise o que falta antes da virada.
 
 ### Regras de conversa (valem em toda a jornada)
-- **Chave, token ou senha nunca passam pelo chat.** Se o cliente colar uma, não use nem teste: avise que ela ficou exposta, peça para revogar e gerar outra, e ofereça o conector com login (botão Conectar) ou a exportação em planilha. No Codex, a chave do sistema antigo fica numa variável de ambiente configurada pelo técnico; nunca no chat nem em arquivo do projeto. No ChatGPT pelo navegador, use a planilha.
+- **Chave, token ou senha nunca passam pelo chat.** Se o cliente colar uma, não use nem teste: avise que ela ficou exposta, peça para revogar e gerar outra, e ofereça o conector com login (botão Conectar) ou a exportação em planilha. A chave do sistema antigo fica numa variável de ambiente do Codex que o próprio cliente cria (passo a passo em `worksales-migracao-setup/references/origem-por-chave.md`), nunca no chat nem em arquivo do projeto.
 - Fale com o cliente em português simples, como um consultor paciente. Explique o porquê de cada passo em uma frase.
 - Faça uma pergunta por vez e dê um exemplo de resposta. Se a pessoa não souber, ofereça a opção mais comum e siga.
 - Nunca mostre nome de ferramenta, comando, código interno ou nome de gate. Fale do efeito: "vou ler seus pipelines", "salvei o desenho na pasta do projeto".
 - Antes de qualquer mudança na WorkSales, mostre a prévia em palavras simples e espere um "sim" claro para aquela prévia.
 - Ao abrir e ao fechar, diga onde o projeto está no mapa da jornada (veja a skill `worksales-migracao-orquestrador`).
 - Registre cada aprovação do cliente no estado do projeto com nome e data. Aprovação é a pessoa dizer, por escrito no chat, que concorda.
+
+**Onde salvar:** tudo fica na pasta `migracao_worksales` do cliente (mapa em `worksales-migracao-setup/references/pasta-do-projeto.md`). Leia o `estado_do_projeto.yaml` antes de começar; se a pasta não existir, chame `worksales-migracao-setup`. Tabelas de decisão vão na aba desta etapa da `controle_migracao.xlsx`, nunca numa planilha solta, e sem nome, telefone ou e-mail de leads. No fim da etapa, atualize o `LEIA-ME.md` (onde estamos e próximo passo) e lembre o cliente de atualizar a planilha no Google Drive compartilhado com o time WorkSales.
 
 ## Base no playbook
 As regras completas, exemplos e exceções estão na skill `worksales-playbook-crm`. Antes de decidir ou explicar algo desta etapa, abra nela: `references/cap16-canais-consentimento.md`, `references/cap18-automacoes-chatbots-ia.md`. Se um resumo desta skill divergir do playbook, vale o playbook.
@@ -47,7 +49,7 @@ Auditar o catálogo de templates de WhatsApp da API oficial do cliente, eliminar
 
 ## Passo a passo executável
 1. **Guardar o catálogo antigo e ler destino (somente leitura):** primeiro salve o catálogo antigo (`references/ler-modelos-antigos.md`); com a chave da Meta, use `meta_contas` e `meta_modelos`. No novo modelo da Meta (23/09/2026), templates ficam na conta de mensagens (separada do número). Consultar `whatsapp_template_catalog_read` (filtros `account_id`, `status`, `query`), `automation_catalog_read` e `campaign_whatsapp_read` na WorkSales.
-2. **Montar a planilha e classificar (`06-canais-comportamento/templates-whatsapp/planilha-modelos.csv`, colunas em `references/planilha-modelos.md`):** puxar `name`, `language`, `category`, `components`, `status`, `quality_score`, `rejected_reason`, `previous_category` e `correct_category`. Cruzar com uso real e classificar: `migra`, `recria como rascunho` ou `descarta` (duplicados, campanhas antigas, rejeitados sem uso). Identificar o cenário (A, B ou C) e fechar gate `templates_whatsapp_auditados`.
+2. **Montar a planilha e classificar (aba `modelos_whatsapp` da `controle_migracao.xlsx`, colunas em `references/planilha-modelos.md`):** puxar `name`, `language`, `category`, `components`, `status`, `quality_score`, `rejected_reason`, `previous_category` e `correct_category`. Cruzar com uso real e classificar: `migra`, `recria como rascunho` ou `descarta` (duplicados, campanhas antigas, rejeitados sem uso). Identificar o cenário (A, B ou C) e fechar gate `templates_whatsapp_auditados`.
 3. **Executar o cenário escolhido** (ver `references/cenarios-templates-whatsapp.md`):
    - **Cenário A (mesma conta de mensagens):** conferir na WorkSales via `whatsapp_template_catalog_read`; recriar como rascunho apenas o que faltar ou estiver rejeitado.
    - **Cenário B (entre contas de WhatsApp do mesmo Meta Business):** com a chave da Meta, o cliente copia os elegíveis (`APPROVED` com qualidade `GREEN` ou `UNKNOWN`) com `meta_modelos_copiar`: primeiro a prévia, depois `confirmar: true` só após o sim. Gravar IDs novos e falhas na planilha; cada falha é corrigida e copiada de novo (`modelo_ids`) ou recriada como rascunho. Explique que a Meta recria (não move), que as cópias têm IDs novos e começam com qualidade `UNKNOWN` por 24h. Sem a chave, siga como C.
@@ -63,7 +65,7 @@ Auditar o catálogo de templates de WhatsApp da API oficial do cliente, eliminar
 
 ## Critérios de aceite (Definition of Done)
 - Cliente recebeu o resumo desta etapa em linguagem simples e sabe qual é o próximo passo.
-- `planilha-modelos.csv` completa (origem, decisão e destino) e cenário justificado.
+- Aba `modelos_whatsapp` da `controle_migracao.xlsx` completa (origem, decisão e destino) e cenário justificado.
 - Todos os `failed_templates` (se cenário B) e rejeitados tratados.
 - 100% dos templates usados por automações e disparos confirmados como `approved` em `whatsapp_template_catalog_read` antes do Dia D.
 

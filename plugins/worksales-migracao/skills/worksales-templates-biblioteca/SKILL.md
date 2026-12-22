@@ -5,7 +5,7 @@ description: 'Oferece modelos prontos de pipeline (vendas, onboarding, CS, cobra
 
 # WorkSales Migração: Biblioteca de Templates (v1.0)
 
-> **Plataforma: ChatGPT.** Onde esta skill mandar criar ou atualizar arquivos em `clientes/<cliente>/` (como o `00-estado.yaml`), gere o arquivo e entregue para o cliente baixar, pedindo que ele o guarde nos arquivos do projeto do ChatGPT dedicado à migração. Para retomar ("onde paramos?"), leia o `00-estado.yaml` dos arquivos do projeto ou peça que o cliente anexe a versão mais recente. Detalhes em `worksales-migracao-orquestrador/references/estado-no-chatgpt.md`.
+> **Plataforma: Codex.** A migração roda no Codex (app ou terminal), no computador, com a pasta `migracao_worksales` aberta. Se a conversa estiver no ChatGPT pelo navegador, sem acesso a arquivos do computador, pare e oriente o cliente a instalar o Codex (manual do cliente). A chave do sistema antigo fica numa variável de ambiente que o próprio cliente cria.
 
 ## Como conduzir a conversa
 **Onde estamos:** Etapa 2 · Mapear a operação (apoio).
@@ -27,13 +27,15 @@ description: 'Oferece modelos prontos de pipeline (vendas, onboarding, CS, cobra
 **Feche assim:** Apresente o modelo adaptado lado a lado com o original, destaque o que mudou e devolva para a etapa de desenho fechar a aprovação.
 
 ### Regras de conversa (valem em toda a jornada)
-- **Chave, token ou senha nunca passam pelo chat.** Se o cliente colar uma, não use nem teste: avise que ela ficou exposta, peça para revogar e gerar outra, e ofereça o conector com login (botão Conectar) ou a exportação em planilha. No Codex, a chave do sistema antigo fica numa variável de ambiente configurada pelo técnico; nunca no chat nem em arquivo do projeto. No ChatGPT pelo navegador, use a planilha.
+- **Chave, token ou senha nunca passam pelo chat.** Se o cliente colar uma, não use nem teste: avise que ela ficou exposta, peça para revogar e gerar outra, e ofereça o conector com login (botão Conectar) ou a exportação em planilha. A chave do sistema antigo fica numa variável de ambiente do Codex que o próprio cliente cria (passo a passo em `worksales-migracao-setup/references/origem-por-chave.md`), nunca no chat nem em arquivo do projeto.
 - Fale com o cliente em português simples, como um consultor paciente. Explique o porquê de cada passo em uma frase.
 - Faça uma pergunta por vez e dê um exemplo de resposta. Se a pessoa não souber, ofereça a opção mais comum e siga.
 - Nunca mostre nome de ferramenta, comando, código interno ou nome de gate. Fale do efeito: "vou ler seus pipelines", "salvei o desenho na pasta do projeto".
 - Antes de qualquer mudança na WorkSales, mostre a prévia em palavras simples e espere um "sim" claro para aquela prévia.
 - Ao abrir e ao fechar, diga onde o projeto está no mapa da jornada (veja a skill `worksales-migracao-orquestrador`).
 - Registre cada aprovação do cliente no estado do projeto com nome e data. Aprovação é a pessoa dizer, por escrito no chat, que concorda.
+
+**Onde salvar:** tudo fica na pasta `migracao_worksales` do cliente (mapa em `worksales-migracao-setup/references/pasta-do-projeto.md`). Leia o `estado_do_projeto.yaml` antes de começar; se a pasta não existir, chame `worksales-migracao-setup`. Tabelas de decisão vão na aba desta etapa da `controle_migracao.xlsx`, nunca numa planilha solta, e sem nome, telefone ou e-mail de leads. No fim da etapa, atualize o `LEIA-ME.md` (onde estamos e próximo passo) e lembre o cliente de atualizar a planilha no Google Drive compartilhado com o time WorkSales.
 
 ## Base no playbook
 As regras completas, exemplos e exceções estão na skill `worksales-playbook-crm`. Antes de decidir ou explicar algo desta etapa, abra nela: `references/cap10-modelos-por-funil.md`, `references/cap10b-mapa-6-faixas.md`, `references/cap10c-catalogo-alem-de-vendas.md`, `references/cap19-biblioteca-templates.md`, `references/anexo-a-csvs.md`. Se um resumo desta skill divergir do playbook, vale o playbook.
@@ -48,7 +50,7 @@ Fornecer e instanciar modelos padronizados de pipelines (vendas e além de venda
 
 ## Passo a passo executável
 1. **Selecionar o arquétipo e os processos:** cruzar o discovery com os 6 modelos comerciais e os 9 templates holísticos em `references/catalogo-templates-v5.md`.
-2. **Instanciar cópia para o cliente:** copiar e adaptar os templates selecionados para `clientes/<cliente>/01-planta-casa-nova/`, nunca editando o padrão global.
+2. **Instanciar cópia para o cliente:** copiar e adaptar os templates selecionados para `3_documentos/planta_casa_nova/`, nunca editando o padrão global.
 3. **Aplicar o contrato mínimo em cada template:**
    - Nome no padrão `[Área] Processo` e definição clara do que o **Card** representa.
    - Etapas por marco (nunca por tempo), critério de entrada/saída, SLA da etapa (em horas, até 120h em `crm_pipeline_stages_propose`) e `journey_stage` (sem `pagamento`, intermediárias em `mantem`). Pipelines não comerciais não usam probabilidade de ganho.
@@ -69,7 +71,7 @@ Fornecer e instanciar modelos padronizados de pipelines (vendas e além de venda
 
 ## Critérios de aceite (Definition of Done)
 - Cliente recebeu o resumo desta etapa em linguagem simples e sabe qual é o próximo passo.
-- Todos os templates necessários instanciados em `01-planta-casa-nova/` com ajustes do cliente registrados.
+- Todos os templates necessários instanciados em `3_documentos/planta_casa_nova/` com ajustes do cliente registrados.
 - Zero violação do Cap. 9 (tags cumulativas) e do Cap. 7 (lifecycle em 3 camadas).
 - Todos os campos classificados em Contato ou Card com `status_existencia`.
 - Mapa de 6 faixas gerado para cada pipeline escolhida.

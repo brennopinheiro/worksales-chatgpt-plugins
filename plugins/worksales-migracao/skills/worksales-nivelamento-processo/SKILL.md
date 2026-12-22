@@ -5,7 +5,7 @@ description: 'Desenha com o cliente como a operação comercial vai funcionar na
 
 # WorkSales Migração: Nivelamento de Processo (v1.0)
 
-> **Plataforma: ChatGPT.** Onde esta skill mandar criar ou atualizar arquivos em `clientes/<cliente>/` (como o `00-estado.yaml`), gere o arquivo e entregue para o cliente baixar, pedindo que ele o guarde nos arquivos do projeto do ChatGPT dedicado à migração. Para retomar ("onde paramos?"), leia o `00-estado.yaml` dos arquivos do projeto ou peça que o cliente anexe a versão mais recente. Detalhes em `worksales-migracao-orquestrador/references/estado-no-chatgpt.md`.
+> **Plataforma: Codex.** A migração roda no Codex (app ou terminal), no computador, com a pasta `migracao_worksales` aberta. Se a conversa estiver no ChatGPT pelo navegador, sem acesso a arquivos do computador, pare e oriente o cliente a instalar o Codex (manual do cliente). A chave do sistema antigo fica numa variável de ambiente que o próprio cliente cria.
 
 ## Como conduzir a conversa
 **Onde estamos:** Etapa 2 · Mapear a operação.
@@ -31,13 +31,15 @@ description: 'Desenha com o cliente como a operação comercial vai funcionar na
 **Feche assim:** Mostre o desenho em uma tabela curta por pipeline (etapas e o que marca cada uma) e peça a aprovação: "Esse desenho representa como vocês trabalham? Posso marcar como aprovado?".
 
 ### Regras de conversa (valem em toda a jornada)
-- **Chave, token ou senha nunca passam pelo chat.** Se o cliente colar uma, não use nem teste: avise que ela ficou exposta, peça para revogar e gerar outra, e ofereça o conector com login (botão Conectar) ou a exportação em planilha. No Codex, a chave do sistema antigo fica numa variável de ambiente configurada pelo técnico; nunca no chat nem em arquivo do projeto. No ChatGPT pelo navegador, use a planilha.
+- **Chave, token ou senha nunca passam pelo chat.** Se o cliente colar uma, não use nem teste: avise que ela ficou exposta, peça para revogar e gerar outra, e ofereça o conector com login (botão Conectar) ou a exportação em planilha. A chave do sistema antigo fica numa variável de ambiente do Codex que o próprio cliente cria (passo a passo em `worksales-migracao-setup/references/origem-por-chave.md`), nunca no chat nem em arquivo do projeto.
 - Fale com o cliente em português simples, como um consultor paciente. Explique o porquê de cada passo em uma frase.
 - Faça uma pergunta por vez e dê um exemplo de resposta. Se a pessoa não souber, ofereça a opção mais comum e siga.
 - Nunca mostre nome de ferramenta, comando, código interno ou nome de gate. Fale do efeito: "vou ler seus pipelines", "salvei o desenho na pasta do projeto".
 - Antes de qualquer mudança na WorkSales, mostre a prévia em palavras simples e espere um "sim" claro para aquela prévia.
 - Ao abrir e ao fechar, diga onde o projeto está no mapa da jornada (veja a skill `worksales-migracao-orquestrador`).
 - Registre cada aprovação do cliente no estado do projeto com nome e data. Aprovação é a pessoa dizer, por escrito no chat, que concorda.
+
+**Onde salvar:** tudo fica na pasta `migracao_worksales` do cliente (mapa em `worksales-migracao-setup/references/pasta-do-projeto.md`). Leia o `estado_do_projeto.yaml` antes de começar; se a pasta não existir, chame `worksales-migracao-setup`. Tabelas de decisão vão na aba desta etapa da `controle_migracao.xlsx`, nunca numa planilha solta, e sem nome, telefone ou e-mail de leads. No fim da etapa, atualize o `LEIA-ME.md` (onde estamos e próximo passo) e lembre o cliente de atualizar a planilha no Google Drive compartilhado com o time WorkSales.
 
 ## Base no playbook
 As regras completas, exemplos e exceções estão na skill `worksales-playbook-crm`. Antes de decidir ou explicar algo desta etapa, abra nela: `references/cap01-sete-objetos.md`, `references/cap02-onde-isso-mora.md`, `references/cap03-regras-colunas.md`, `references/cap04-reuniao-no-show.md`, `references/cap07-ciclo-de-vida.md`, `references/cap08-campo-contato-card.md`, `references/cap09-plano-de-tags.md`, `references/cap10-modelos-por-funil.md`, `references/cap11-quantas-pipelines.md`, `references/cap12-anti-padroes.md`, `references/cap13-metricas-governanca.md`. Se um resumo desta skill divergir do playbook, vale o playbook.
@@ -52,9 +54,9 @@ Desenhar a estrutura ideal da WorkSales a partir dos processos reais do cliente 
 
 ## Passo a passo executável
 1. **Ler destino (somente leitura):** consultar `crm_pipeline_read`, `crm_pipeline_setup_read`, `crm_pipeline_folders_read`, `crm_account_catalog_read`, `crm_catalog_read`, `crm_members_read`, `crm_distribution_read` e `worksales_painel_consultar` (`field_catalog_context`, `list_roles`).
-2. **Conduzir discovery e gravar `01-discovery.md`:** mapear os processos reais de ponta a ponta, passagens de bastão (SDR -> Closer na mesma pipeline comercial; Closer -> CS/Onboarding encerrando o Card comercial em Ganho e abrindo Card novo em pipeline separada) e regra de downsell na call.
+2. **Conduzir discovery e gravar `3_documentos/contexto_empresa/discovery.md`:** mapear os processos reais de ponta a ponta, passagens de bastão (SDR -> Closer na mesma pipeline comercial; Closer -> CS/Onboarding encerrando o Card comercial em Ganho e abrindo Card novo em pipeline separada) e regra de downsell na call.
 3. **Definir quantas pipelines existem pelo Teste das 6 coisas** (ver `references/teste-6-coisas-e-lifecycle.md`): só criar pipeline nova se mudarem processo/etapas, critérios, SLA, time ou ciclo; campanha/lançamento, produto ou vendedor não justificam pipeline. Em lançamento, aplicar o **Modelo Híbrido** (funil pré-pipeline no Contato + pipeline de recuperação opcional sem colunas de Inscrito/Engajado).
-4. **Instanciar templates base** com apoio de `worksales-templates-biblioteca` (2.2) em `01-planta-casa-nova/`, preenchendo ficha completa de cada coluna: definição, critério de entrada, critério de saída, probabilidade (só em vendas), SLA, campos obrigatórios e tarefas.
+4. **Instanciar templates base** com apoio de `worksales-templates-biblioteca` (2.2) em `3_documentos/planta_casa_nova/`, preenchendo ficha completa de cada coluna: definição, critério de entrada, critério de saída, probabilidade (só em vendas), SLA, campos obrigatórios e tarefas.
 5. **Aplicar Lifecycle em 3 camadas:** (1) Conceito no Contato (SQL = aceite/qualificação por vendas, nunca evento de agenda); (2) Quando nasce o objeto **Card**; (3) Mapeamento coluna -> `journey_stage` (1 critério por estágio, nunca 2 estágios na mesma coluna, intermediárias em `mantem`, **nunca usar `pagamento`**; `oportunidade` ainda não existe no produto).
 6. **Classificar campos pelo Teste da segunda aplicação:** se o valor continua o mesmo numa segunda compra/aplicação, é **Contato** (perfil, ICP, faturamento atual, `status_cliente_prd`, `campanha_ativa`, `estagio_lancamento`); se muda por negociação, é **Card** (dor, urgência, orçamento daquela compra, `produto_aplicacao`, `tipo_fechamento`).
 7. **Aplicar plano de tags do Cap. 9:** estado atual = campo de lista fechada; marco histórico = tag cumulativa permanente (nunca removida, nunca expira). Opt-out vai para `crm_contact_privacy`, nunca tag.
@@ -68,7 +70,7 @@ Desenhar a estrutura ideal da WorkSales a partir dos processos reais do cliente 
 
 ## Critérios de aceite (Definition of Done)
 - Cliente recebeu o resumo desta etapa em linguagem simples e sabe qual é o próximo passo.
-- `01-discovery.md` e pasta `01-planta-casa-nova/` completos.
+- `3_documentos/contexto_empresa/discovery.md` e pasta `3_documentos/planta_casa_nova/` completos.
 - 100% das colunas com ficha completa e dono por pipeline.
 - Lifecycle sem regressão, sem `pagamento` e seguindo as 3 camadas.
 - 100% dos campos marcados como Contato ou Card e com `status_existencia` (`existe`, `existe_diferente` ou `proposto`).

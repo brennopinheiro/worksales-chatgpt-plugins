@@ -5,7 +5,7 @@ description: 'Planeja os canais na mudança: WhatsApp (app Business, API oficial
 
 # WorkSales Migração: Canais, Coexistência e Histórico (v1.0)
 
-> **Plataforma: ChatGPT.** Onde esta skill mandar criar ou atualizar arquivos em `clientes/<cliente>/` (como o `00-estado.yaml`), gere o arquivo e entregue para o cliente baixar, pedindo que ele o guarde nos arquivos do projeto do ChatGPT dedicado à migração. Para retomar ("onde paramos?"), leia o `00-estado.yaml` dos arquivos do projeto ou peça que o cliente anexe a versão mais recente. Detalhes em `worksales-migracao-orquestrador/references/estado-no-chatgpt.md`.
+> **Plataforma: Codex.** A migração roda no Codex (app ou terminal), no computador, com a pasta `migracao_worksales` aberta. Se a conversa estiver no ChatGPT pelo navegador, sem acesso a arquivos do computador, pare e oriente o cliente a instalar o Codex (manual do cliente). A chave do sistema antigo fica numa variável de ambiente que o próprio cliente cria.
 
 ## Como conduzir a conversa
 **Onde estamos:** Frente paralela A · Canais e WhatsApp.
@@ -28,13 +28,15 @@ description: 'Planeja os canais na mudança: WhatsApp (app Business, API oficial
 **Feche assim:** Entregue o plano por canal em linguagem simples (o que muda, quando, o que o cliente precisa fazer) e registre a decisão do histórico.
 
 ### Regras de conversa (valem em toda a jornada)
-- **Chave, token ou senha nunca passam pelo chat.** Se o cliente colar uma, não use nem teste: avise que ela ficou exposta, peça para revogar e gerar outra, e ofereça o conector com login (botão Conectar) ou a exportação em planilha. No Codex, a chave do sistema antigo fica numa variável de ambiente configurada pelo técnico; nunca no chat nem em arquivo do projeto. No ChatGPT pelo navegador, use a planilha.
+- **Chave, token ou senha nunca passam pelo chat.** Se o cliente colar uma, não use nem teste: avise que ela ficou exposta, peça para revogar e gerar outra, e ofereça o conector com login (botão Conectar) ou a exportação em planilha. A chave do sistema antigo fica numa variável de ambiente do Codex que o próprio cliente cria (passo a passo em `worksales-migracao-setup/references/origem-por-chave.md`), nunca no chat nem em arquivo do projeto.
 - Fale com o cliente em português simples, como um consultor paciente. Explique o porquê de cada passo em uma frase.
 - Faça uma pergunta por vez e dê um exemplo de resposta. Se a pessoa não souber, ofereça a opção mais comum e siga.
 - Nunca mostre nome de ferramenta, comando, código interno ou nome de gate. Fale do efeito: "vou ler seus pipelines", "salvei o desenho na pasta do projeto".
 - Antes de qualquer mudança na WorkSales, mostre a prévia em palavras simples e espere um "sim" claro para aquela prévia.
 - Ao abrir e ao fechar, diga onde o projeto está no mapa da jornada (veja a skill `worksales-migracao-orquestrador`).
 - Registre cada aprovação do cliente no estado do projeto com nome e data. Aprovação é a pessoa dizer, por escrito no chat, que concorda.
+
+**Onde salvar:** tudo fica na pasta `migracao_worksales` do cliente (mapa em `worksales-migracao-setup/references/pasta-do-projeto.md`). Leia o `estado_do_projeto.yaml` antes de começar; se a pasta não existir, chame `worksales-migracao-setup`. Tabelas de decisão vão na aba desta etapa da `controle_migracao.xlsx`, nunca numa planilha solta, e sem nome, telefone ou e-mail de leads. No fim da etapa, atualize o `LEIA-ME.md` (onde estamos e próximo passo) e lembre o cliente de atualizar a planilha no Google Drive compartilhado com o time WorkSales.
 
 ## Base no playbook
 As regras completas, exemplos e exceções estão na skill `worksales-playbook-crm`. Antes de decidir ou explicar algo desta etapa, abra nela: `references/cap16-canais-consentimento.md`, `references/cap05-entrou-contatado-whatsapp.md`, `references/cap15-migracao.md`. Se um resumo desta skill divergir do playbook, vale o playbook.
@@ -49,10 +51,10 @@ Inventariar canais e comportamentos no início do projeto, definir a estratégia
 
 ## Passo a passo executável
 1. **Ler estado atual na WorkSales (somente leitura):** `crm_inbox_list`, `whatsapp_template_catalog_read`, `automation_catalog_read`, `ai_agent_lifecycle_read`, `crm_distribution_read`, `crm_webhook_read`, `crm_import_read` e `worksales_painel_consultar` (`list_connected_channel_accounts`, `get_whatsapp_admin_snapshot`, `email_channel`, `whatsapp_coexistence`, `list_automations`, `list_automation_runs`, `list_deal_operational_slas`).
-2. **Gerar `06-canais-comportamento/inventario-canais.md`:** documentar modelo de conta WhatsApp (novo modelo Meta de 23/09/2026 usa compartilhamento aditivo com o novo parceiro, não migração de número), limites do Instagram (20 mensagens recentes por conversa, token 60 dias) e DNS de e-mail (SPF, DKIM, DMARC e aquecimento).
+2. **Gerar `3_documentos/canais/inventario_canais.md`:** documentar modelo de conta WhatsApp (novo modelo Meta de 23/09/2026 usa compartilhamento aditivo com o novo parceiro, não migração de número), limites do Instagram (20 mensagens recentes por conversa, token 60 dias) e DNS de e-mail (SPF, DKIM, DMARC e aquecimento).
 3. **Definir plano por número de WhatsApp:** escolher entre compartilhamento de conta, coexistência (número no app Business: 180 dias de texto 1:1, mídia só dos últimos 14 dias, sem grupos, janela de 24h para iniciar sincronização) ou corte limpo. Incluir checagem de **Conversation Routing** no Meta Business Suite e teste com mensagem real de número próprio após conectar.
 4. **Decidir histórico de mensagens (gate `historico_mensagens_decidido`):** alinhar com o cliente (migrar, arquivar consultável ou assumir perda). Exportar o bruto antes de qualquer troca (Cloud API retém no máximo 30 dias). Quando migrar, transformar no payload `messages` para `crm_import` (`kind: messages`), rodar `preview-messages`, testar 1 conversa, piloto e carga (sempre após contatos).
-5. **Montar `ledger-comportamento.csv` e webhooks em modo sombra:** classificar cada comportamento antigo (redesenhar, aposentar, adiar). Planejar webhooks de gateway (Hotmart, Kiwify, Stripe, Asaas) em modo sombra por 3 a 7 dias testando os 5 eventos críticos com idempotência.
+5. **Montar a aba `canais` da `controle_migracao.xlsx` e webhooks em modo sombra:** classificar cada comportamento antigo (redesenhar, aposentar, adiar). Planejar webhooks de gateway (Hotmart, Kiwify, Stripe, Asaas) em modo sombra por 3 a 7 dias testando os 5 eventos críticos com idempotência.
 6. **Planejar religamento em ondas:** automações e agentes ficam desligados na carga e voltam um por vez após o Go/No-Go, verificando regra de "lead já tem dono" antes de ligar rodízio.
 
 ## Regras invioláveis
@@ -63,7 +65,7 @@ Inventariar canais e comportamentos no início do projeto, definir a estratégia
 
 ## Critérios de aceite (Definition of Done)
 - Cliente recebeu o resumo desta etapa em linguagem simples e sabe qual é o próximo passo.
-- `06-canais-comportamento/inventario-canais.md`, `ledger-comportamento.csv` e plano de religamento em ondas prontos.
+- `3_documentos/canais/inventario_canais.md`, aba `canais` da `controle_migracao.xlsx` e plano de religamento em ondas prontos.
 - Decisão de histórico formalizada (gate `historico_mensagens_decidido`) e bruto exportado antes da troca de parceiro.
 - Teste de Conversation Routing e webhooks em modo sombra previstos no runbook de virada.
 

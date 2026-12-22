@@ -5,7 +5,7 @@ description: 'Preenche o Contexto da WorkSales (dados da empresa, produtos e ofe
 
 # WorkSales Migração: Contexto da Empresa (v1.0)
 
-> **Plataforma: ChatGPT.** Onde esta skill mandar criar ou atualizar arquivos em `clientes/<cliente>/` (como o `00-estado.yaml`), gere o arquivo e entregue para o cliente baixar, pedindo que ele o guarde nos arquivos do projeto do ChatGPT dedicado à migração. Para retomar ("onde paramos?"), leia o `00-estado.yaml` dos arquivos do projeto ou peça que o cliente anexe a versão mais recente. Detalhes em `worksales-migracao-orquestrador/references/estado-no-chatgpt.md`.
+> **Plataforma: Codex.** A migração roda no Codex (app ou terminal), no computador, com a pasta `migracao_worksales` aberta. Se a conversa estiver no ChatGPT pelo navegador, sem acesso a arquivos do computador, pare e oriente o cliente a instalar o Codex (manual do cliente). A chave do sistema antigo fica numa variável de ambiente que o próprio cliente cria.
 
 ## Como conduzir a conversa
 **Onde estamos:** Etapa 2 · Mapear a empresa e a operação. Esta é a primeira parte: contar à WorkSales quem é a empresa.
@@ -30,6 +30,8 @@ description: 'Preenche o Contexto da WorkSales (dados da empresa, produtos e ofe
 ### Regras de conversa (valem em toda a jornada)
 Português simples; uma pergunta por vez, com exemplo; nunca mostrar nome de ferramenta, comando ou gate; prévia em palavras simples antes de qualquer mudança. Chave, token ou senha nunca passam pelo chat.
 
+**Onde salvar:** tudo fica na pasta `migracao_worksales` do cliente (mapa em `worksales-migracao-setup/references/pasta-do-projeto.md`). Leia o `estado_do_projeto.yaml` antes de começar; se a pasta não existir, chame `worksales-migracao-setup`. Tabelas de decisão vão na aba desta etapa da `controle_migracao.xlsx`, nunca numa planilha solta, e sem nome, telefone ou e-mail de leads. No fim da etapa, atualize o `LEIA-ME.md` (onde estamos e próximo passo) e lembre o cliente de atualizar a planilha no Google Drive compartilhado com o time WorkSales.
+
 ## Base no playbook
 Antes de decidir o que é Contexto e o que é Base de Conhecimento, abra em `worksales-playbook-crm`: `references/cap18-automacoes-chatbots-ia.md` e, para produtos e ofertas, `references/cap15-migracao.md`. A divisão detalhada está em `worksales-preparacao-base-conhecimento/references/contexto-vs-base-e-padrao-qa.md`: preço, parcelamento, links e limites comerciais moram no Contexto e no Catálogo, nunca na Base.
 
@@ -38,8 +40,8 @@ Deixar o Contexto e o Catálogo da WorkSales preenchidos e aprovados no começo 
 
 ## Passo a passo executável
 1. **Ler (somente leitura):** `context_read` em `empresa`, `experts`, `publicos`, `links`, `variaveis` e `regras`; catálogo de produtos (`crm_account_catalog_read`); `onboarding_status_read` para fontes já enviadas.
-2. **Coletar** das fontes 2 a 5 acima. Guarde as respostas cruas em `clientes/<slug>/01-contexto/fontes/` (a resposta do outro assistente em `outro-assistente.md`, sem editar).
-3. **Montar** `clientes/<slug>/01-contexto/ficha-contexto.md` com fonte, conflitos e lacunas. Se o site for público, ofereça registrar a URL como fonte do onboarding (`onboarding_source_url_add`, com prévia).
+2. **Coletar** das fontes 2 a 5 acima. Guarde as respostas cruas em `3_documentos/contexto_empresa/fontes/` (a resposta do outro assistente em `outro-assistente.md`, sem editar).
+3. **Montar** `3_documentos/contexto_empresa/ficha_contexto.md` com fonte, conflitos e lacunas. Se o site for público, ofereça registrar a URL como fonte do onboarding (`onboarding_source_url_add`, com prévia).
 4. **Perguntar** só lacunas e conflitos; atualizar a ficha a cada resposta.
 5. **Gravar, nesta ordem, parte por parte e só depois do "sim":**
    1. Empresa: `context_company_save` (institucional, perfil, tom, cadastro, modelos).
@@ -49,7 +51,7 @@ Deixar o Contexto e o Catálogo da WorkSales preenchidos e aprovados no começo 
    5. Links por produto: `context_link_save` (página de vendas, checkout, WhatsApp).
    6. Regras: `context_rule_save` (texto até 280 caracteres; limites comerciais: desconto até 50%, parcelas até 24, garantia até 90 dias).
    7. Variáveis, só se o cliente usar em mensagens: `context_variable_save`.
-6. **Conferir:** reler com `context_read` e o catálogo; marcar o que entrou na ficha. Registrar em `00-estado.yaml`: `contexto_aprovado` com nome e data, e as pendências.
+6. **Conferir:** reler com `context_read` e o catálogo; marcar o que entrou na ficha. Registrar em `estado_do_projeto.yaml`: `contexto_aprovado` com nome e data, e as pendências.
 
 ## Regras invioláveis
 - Nunca gravar sem o "sim" do cliente na parte correspondente. Nunca inventar preço, condição, garantia, CNPJ ou link.

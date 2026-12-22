@@ -5,7 +5,7 @@ description: 'Levanta as automações, chatbots e agentes que o cliente usa fora
 
 # WorkSales Migração: Fluxos, Automações e Agentes de IA (v1.0)
 
-> **Plataforma: ChatGPT.** Onde esta skill mandar criar ou atualizar arquivos em `clientes/<cliente>/` (como o `00-estado.yaml`), gere o arquivo e entregue para o cliente baixar, pedindo que ele o guarde nos arquivos do projeto do ChatGPT dedicado à migração. Para retomar ("onde paramos?"), leia o `00-estado.yaml` dos arquivos do projeto ou peça que o cliente anexe a versão mais recente. Detalhes em `worksales-migracao-orquestrador/references/estado-no-chatgpt.md`.
+> **Plataforma: Codex.** A migração roda no Codex (app ou terminal), no computador, com a pasta `migracao_worksales` aberta. Se a conversa estiver no ChatGPT pelo navegador, sem acesso a arquivos do computador, pare e oriente o cliente a instalar o Codex (manual do cliente). A chave do sistema antigo fica numa variável de ambiente que o próprio cliente cria.
 
 ## Como conduzir a conversa
 **Onde estamos:** Frente paralela D · Automações e robôs.
@@ -27,13 +27,15 @@ description: 'Levanta as automações, chatbots e agentes que o cliente usa fora
 **Feche assim:** Mostre a tabela dos 4 destinos com a quantidade em cada um e o próximo passo de cada grupo.
 
 ### Regras de conversa (valem em toda a jornada)
-- **Chave, token ou senha nunca passam pelo chat.** Se o cliente colar uma, não use nem teste: avise que ela ficou exposta, peça para revogar e gerar outra, e ofereça o conector com login (botão Conectar) ou a exportação em planilha. No Codex, a chave do sistema antigo fica numa variável de ambiente configurada pelo técnico; nunca no chat nem em arquivo do projeto. No ChatGPT pelo navegador, use a planilha.
+- **Chave, token ou senha nunca passam pelo chat.** Se o cliente colar uma, não use nem teste: avise que ela ficou exposta, peça para revogar e gerar outra, e ofereça o conector com login (botão Conectar) ou a exportação em planilha. A chave do sistema antigo fica numa variável de ambiente do Codex que o próprio cliente cria (passo a passo em `worksales-migracao-setup/references/origem-por-chave.md`), nunca no chat nem em arquivo do projeto.
 - Fale com o cliente em português simples, como um consultor paciente. Explique o porquê de cada passo em uma frase.
 - Faça uma pergunta por vez e dê um exemplo de resposta. Se a pessoa não souber, ofereça a opção mais comum e siga.
 - Nunca mostre nome de ferramenta, comando, código interno ou nome de gate. Fale do efeito: "vou ler seus pipelines", "salvei o desenho na pasta do projeto".
 - Antes de qualquer mudança na WorkSales, mostre a prévia em palavras simples e espere um "sim" claro para aquela prévia.
 - Ao abrir e ao fechar, diga onde o projeto está no mapa da jornada (veja a skill `worksales-migracao-orquestrador`).
 - Registre cada aprovação do cliente no estado do projeto com nome e data. Aprovação é a pessoa dizer, por escrito no chat, que concorda.
+
+**Onde salvar:** tudo fica na pasta `migracao_worksales` do cliente (mapa em `worksales-migracao-setup/references/pasta-do-projeto.md`). Leia o `estado_do_projeto.yaml` antes de começar; se a pasta não existir, chame `worksales-migracao-setup`. Tabelas de decisão vão na aba desta etapa da `controle_migracao.xlsx`, nunca numa planilha solta, e sem nome, telefone ou e-mail de leads. No fim da etapa, atualize o `LEIA-ME.md` (onde estamos e próximo passo) e lembre o cliente de atualizar a planilha no Google Drive compartilhado com o time WorkSales.
 
 ## Base no playbook
 As regras completas, exemplos e exceções estão na skill `worksales-playbook-crm`. Antes de decidir ou explicar algo desta etapa, abra nela: `references/cap18-automacoes-chatbots-ia.md`, `references/cap09-plano-de-tags.md`, `references/apendice-b-eventos-hoje.md`, `references/cap06-evento.md`. Se um resumo desta skill divergir do playbook, vale o playbook.
@@ -43,19 +45,19 @@ Inventariar fluxos e chatbots externos (incluindo ManyChat híbrido), aplicar a 
 
 ## Pré-requisitos e entradas
 - Lista de ferramentas de fluxo/automação em uso, API key pública fornecida pelo cliente (ManyChat Pro+, n8n etc.) ou exports JSON/blueprint.
-- Planta da casa nova (`01-planta-casa-nova/`).
+- Planta da casa nova (`3_documentos/planta_casa_nova/`).
 - Para o balde 2 (Agentes de IA): base pronta pela skill 2.10 e prompt/comportamento prontos pela skill 2.12.
 - Para automações com WhatsApp oficial: templates `approved` validados pela skill 2.11.
 
 ## Passo a passo executável
 1. **Ler catálogo da WorkSales (somente leitura):** `automation_catalog_read` (com `include_graph_authoring=true` antes de montar qualquer grafo), `ai_agent_lifecycle_read`, `ai_agent_design_context_read` e `whatsapp_template_catalog_read`.
-2. **Extrair inventário pelo nível da origem** (ver `references/extracao-fluxos-e-4-baldes.md`): Nível 1 (JSON via API/arquivo: n8n, Make, FrontCRM, Landbot, Chatfuel); Nível 2 Híbrido (ManyChat: inventário pela API pública `getFlows`, `getTags`, `getCustomFields`, `getBotFields`, `getGrowthTools` respeitando rate limit + login assistido do cliente na tela para PNG e blocos com lógica escondida, salvando checkpoint em `fluxos/checkpoints/<flow_ns>.json`); Nível 3 (reconstrução guiada). Fechar gate `fluxos_inventariados`.
-3. **Aplicar Triagem em 4 Baldes (`fluxos/triagem-4-baldes.csv`):**
+2. **Extrair inventário pelo nível da origem** (ver `references/extracao-fluxos-e-4-baldes.md`): Nível 1 (JSON via API/arquivo: n8n, Make, FrontCRM, Landbot, Chatfuel); Nível 2 Híbrido (ManyChat: inventário pela API pública `getFlows`, `getTags`, `getCustomFields`, `getBotFields`, `getGrowthTools` respeitando rate limit + login assistido do cliente na tela para PNG e blocos com lógica escondida, salvando checkpoint em `4_registros/checkpoints/fluxos/<flow_ns>.json`); Nível 3 (reconstrução guiada). Fechar gate `fluxos_inventariados`.
+3. **Aplicar Triagem em 4 Baldes (`3_documentos/fluxos/triagem_4_baldes.csv`):**
    - **Balde 1 (Flow Builder WorkSales):** regra fixa com gatilho e ações equivalentes.
    - **Balde 2 (Agente de IA):** fluxo conversacional com muitas variações -> acionar skills 2.10 (Base) e 2.12 (Prompt/Comportamento).
    - **Balde 3 (Mantém fora em n8n/Make e conecta):** código JS/Python, loops ou conectores ausentes -> conectar via `http.request`, `webhook.send` e gatilho `crm.external.received`.
    - **Balde 4 (Descarta):** legado, teste, campanha encerrada. Fechar gate `fluxos_triados_4_baldes`.
-4. **Traduzir Balde 1 para rascunho no Flow Builder (só com pedido explícito):** usar `automation_draft_create` (1 fluxo por automação; acima de 40 nós usar `graph_json` esqueleto + `graph_patch`; limite 200 nós e 400 conexões; dividir fluxos maiores ligando por `automation.continue_flow` e `automation.cancel_related_runs`, nunca por tag disparadora interna). Em fluxos de lançamento, aplicar o **Modelo Híbrido** (pré-pipeline no Contato sem Card; observar limites atuais de campos personalizados no Flow Builder e ausência de gatilho nativo "entrou no grupo"). Registrar lacunas em `fluxos/pendencias-traducao.md`.
+4. **Traduzir Balde 1 para rascunho no Flow Builder (só com pedido explícito):** usar `automation_draft_create` (1 fluxo por automação; acima de 40 nós usar `graph_json` esqueleto + `graph_patch`; limite 200 nós e 400 conexões; dividir fluxos maiores ligando por `automation.continue_flow` e `automation.cancel_related_runs`, nunca por tag disparadora interna). Em fluxos de lançamento, aplicar o **Modelo Híbrido** (pré-pipeline no Contato sem Card; observar limites atuais de campos personalizados no Flow Builder e ausência de gatilho nativo "entrou no grupo"). Registrar lacunas em `3_documentos/fluxos/pendencias_traducao.md`.
 5. **Conduzir Balde 2 pela escada segura de autonomia (5 passos):** receber base aprovada (2.10) e prompt/comportamento aprovados (2.12) -> testar no Playground (`ai_agent_test_prepare`) -> publicar (`ai_agent_publish`, só com ok após resolver `publish_blockers`) -> `ai_agent_channel_connect` em `shadow` -> `suggest` -> somente por último `autonomous`.
 6. **Reler pelo MCP** após qualquer criação/alteração para provar o estado final e fechar `rascunhos_fluxos_aprovados`.
 
@@ -68,7 +70,7 @@ Inventariar fluxos e chatbots externos (incluindo ManyChat híbrido), aplicar a 
 
 ## Critérios de aceite (Definition of Done)
 - Cliente recebeu o resumo desta etapa em linguagem simples e sabe qual é o próximo passo.
-- `fluxos/inventario-fluxos.csv`, `triagem-4-baldes.csv` aprovada, checkpoints por `flow_ns` e `pendencias-traducao.md` salvos.
+- Aba `fluxos` da `controle_migracao.xlsx`, `3_documentos/fluxos/triagem_4_baldes.csv` aprovada, checkpoints por `flow_ns` e `3_documentos/fluxos/pendencias_traducao.md` salvos.
 - Fluxos do Balde 1 em rascunho respeitando roteamento nativo (`automation.continue_flow`) e limite de 200 nós.
 - Agentes do Balde 2 passando por 2.10, 2.12 e escada `Playground -> publish -> shadow -> suggest -> autonomous`.
 

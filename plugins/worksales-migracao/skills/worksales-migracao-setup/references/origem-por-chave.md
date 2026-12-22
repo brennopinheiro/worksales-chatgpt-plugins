@@ -1,11 +1,11 @@
 # Origem lida pelo plugin, com a chave do cliente
 
-O plugin traz o conector `origem` (`https://mcp-origem.worksales.app/mcp`). Ele **só lê** e serve para **Front (wts.chat, Helena, FlwChat), Kommo, Clint, Datacrazy, RD Station CRM e Pipedrive**. No Codex, lê o sistema cuja chave está na variável de ambiente; no ChatGPT pelo navegador, não há como passar a chave. Sem chave, ele só tem `origem_conexao`.
+O plugin traz o conector `origem` (`https://mcp-origem.worksales.app/mcp`). Ele **só lê** e serve para **Front (wts.chat, Helena, FlwChat), Kommo, Clint, Datacrazy, RD Station CRM e Pipedrive**. Lê o sistema cuja chave está na variável de ambiente do Codex. Sem chave, ele só tem `origem_conexao`.
 
 ## Como o cliente coloca a chave (nunca no chat)
 1. Gerar a chave no sistema dele (tabela abaixo). Peça a de um administrador: a chave enxerga só o que o dono dela vê.
-3. **Codex:** o cliente guarda a chave na variável de ambiente do sistema (`FRONT_API_TOKEN`, `KOMMO_API_TOKEN` + `KOMMO_SUBDOMINIO`, `CLINT_API_TOKEN`, `DATACRAZY_API_TOKEN`, `RDSTATION_API_TOKEN` ou `PIPEDRIVE_API_TOKEN`; a da Meta em `META_API_TOKEN`) antes de abrir o Codex.
-3. ChatGPT no navegador: não há como passar a chave; usar a exportação em planilha (Caminho C).
+2. **Codex:** o cliente guarda a chave na variável de ambiente do sistema (`FRONT_API_TOKEN`, `KOMMO_API_TOKEN` + `KOMMO_SUBDOMINIO`, `CLINT_API_TOKEN`, `DATACRAZY_API_TOKEN`, `RDSTATION_API_TOKEN` ou `PIPEDRIVE_API_TOKEN`; a da Meta em `META_API_TOKEN`) antes de abrir o Codex.
+3. Se não der para configurar a chave: usar a exportação em planilha (Caminho C).
 
 | Sistema | Onde gera a chave |
 | --- | --- |
@@ -47,5 +47,5 @@ As ferramentas têm o mesmo nome e o mesmo formato em todos os sistemas (envelop
 - Front: contato não tem dono (o dono vem da carteira); não há produto nem empresa; funis `MANAGEMENT` são de atendimento.
 - **Front: painéis "Minhas tarefas" ficam fora.** São listas pessoais, uma por usuário, não funis. Não entram no de/para, nas planilhas nem no total de funis mostrado ao cliente; diga só quantos ficaram de fora.
 - Kommo: as etapas 142 (ganho) e 143 (perdido) existem em todo funil; não as conte como etapas de trabalho.
-- Salve o que leu em `clientes/<slug>/02-origem/` como CSV datado, igual a um export, para o de/para e as planilhas de importação.
+- Salve o que leu em `1_sistema_antigo/leitura/` como CSV datado, igual a um export, para o de/para e as planilhas de importação.
 - Kommo e Datacrazy também têm conector oficial próprio (Kommo: Automações e IA › Conexões de IA, que não pode ser desativado depois; Datacrazy: Configurações › Servidor MCP). Para a migração, prefira o conector do plugin: um caminho só e só leitura.

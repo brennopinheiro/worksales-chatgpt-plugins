@@ -5,7 +5,7 @@ description: 'Fonte de conhecimento do Playbook de CRM WorkSales v6 (Brenno Pinh
 
 # Playbook de CRM WorkSales (v6) · consulta
 
-> **Plataforma: ChatGPT.** Onde esta skill mandar criar ou atualizar arquivos em `clientes/<cliente>/` (como o `00-estado.yaml`), gere o arquivo e entregue para o cliente baixar, pedindo que ele o guarde nos arquivos do projeto do ChatGPT dedicado à migração. Para retomar ("onde paramos?"), leia o `00-estado.yaml` dos arquivos do projeto ou peça que o cliente anexe a versão mais recente. Detalhes em `worksales-migracao-orquestrador/references/estado-no-chatgpt.md`.
+> **Plataforma: Codex.** A migração roda no Codex (app ou terminal), no computador, com a pasta `migracao_worksales` aberta. Se a conversa estiver no ChatGPT pelo navegador, sem acesso a arquivos do computador, pare e oriente o cliente a instalar o Codex (manual do cliente). A chave do sistema antigo fica numa variável de ambiente que o próprio cliente cria.
 
 O conteúdo integral do playbook está em `references/`, um arquivo por capítulo. Não resuma de memória: abra o capítulo da dúvida e responda com base nele. Arquivos longos começam com a lista de seções ("Neste arquivo"); use-a ou `grep` para ir direto ao trecho.
 
