@@ -5,7 +5,7 @@ description: 'Fonte de conhecimento do Playbook de CRM WorkSales v6 (Brenno Pinh
 
 # Playbook de CRM WorkSales (v6) · consulta
 
-> **Plataforma: Codex.** A migração roda no Codex (app ou terminal), no computador, com a pasta `migracao_worksales` aberta. Se a conversa estiver no ChatGPT pelo navegador, sem acesso a arquivos do computador, pare e oriente o cliente a instalar o Codex (manual do cliente). A chave do sistema antigo fica numa variável de ambiente que o próprio cliente cria.
+> **Plataforma: Codex.** A migração roda no Codex (app ou terminal), no computador, com a pasta `migracao_worksales` aberta. Se a conversa estiver no ChatGPT pelo navegador, sem acesso a arquivos do computador, pare e oriente o cliente a instalar o Codex (manual do cliente). A chave do sistema antigo fica no arquivo de chaves do Codex (`~/.codex/.env`): o assistente cria e abre o arquivo, o cliente só cola a chave e reabre o Codex.
 
 O conteúdo integral do playbook está em `references/`, um arquivo por capítulo. Não resuma de memória: abra o capítulo da dúvida e responda com base nele. Arquivos longos começam com a lista de seções ("Neste arquivo"); use-a ou `grep` para ir direto ao trecho.
 

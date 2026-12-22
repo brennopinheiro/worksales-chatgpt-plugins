@@ -1,0 +1,33 @@
+{
+  "name": "worksales-migracao",
+  "version": "1.5.1",
+  "description": "Guia o cliente, passo a passo e em português simples, na migração do CRM antigo para a WorkSales, com o Playbook de CRM WorkSales e o conector da WorkSales.",
+  "keywords": [
+    "worksales",
+    "crm",
+    "migracao",
+    "onboarding"
+  ],
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "WorkSales Migração",
+    "shortDescription": "Migre seu CRM para a WorkSales, passo a passo",
+    "longDescription": "Assistente que conduz a mudança do seu CRM atual para a WorkSales em português simples: desenho da operação, leitura do sistema antigo, limpeza dos dados, montagem na WorkSales com prévia e aprovação, canais, formulários, automações, agentes de IA e virada com segurança.",
+    "developerName": "Brenno Pinheiro",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/brennopinheiro/worksales-chatgpt-plugins",
+    "defaultPrompt": [
+      "testar conexões",
+      "quero começar minha migração para a WorkSales",
+      "onde paramos?"
+    ],
+    "brandColor": "#152327",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}
