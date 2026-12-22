@@ -1,6 +1,6 @@
 ---
 name: worksales-migracao-setup
-description: 'Prepara e testa tudo que a migração para a WorkSales precisa antes de começar - conexão com a WorkSales, pasta do projeto e acesso ao sistema antigo (conector, exportação em planilha ou chave só de leitura) - e responde com sinal verde, amarelo ou vermelho para cada item. Só lê, nunca altera nada. Use quando o cliente disser "testar conexões", "conectar a WorkSales", "conectar meu CRM", "não está conectando", "acabei de instalar", "puxar meus contatos do HubSpot/RD/Pipedrive", quando colar ou oferecer uma chave, token, API key ou senha no chat, ou no primeiro uso do plugin de migração.'
+description: 'Prepara e testa tudo que a migração para a WorkSales precisa antes de começar - conexão com a WorkSales, pasta do projeto e acesso ao sistema antigo (conector, exportação em planilha ou chave só de leitura) - e responde com sinal verde, amarelo ou vermelho para cada item. Só lê, nunca altera nada. Use quando o cliente disser "testar conexões", "conectar a WorkSales", "conectar meu CRM", "conectar meu sistema", "não está conectando", "acabei de instalar", "puxar meus contatos do HubSpot/RD/Pipedrive", quando colar ou oferecer uma chave, token, API key ou senha no chat, ou no primeiro uso do plugin de migração.'
 ---
 
 # WorkSales Migração: Setup e Teste de Conexões

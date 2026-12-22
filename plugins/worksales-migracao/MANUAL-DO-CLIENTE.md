@@ -6,17 +6,18 @@ Este manual mostra, passo a passo, como instalar o assistente de migração da W
 
 ## O que o assistente faz
 
-Ele leva a sua operação para a WorkSales com você, em português simples e uma pergunta por vez:
+Ele leva a sua operação comercial para a WorkSales com você, do começo ao fim, em português simples e uma pergunta por vez:
 
-1. **Testa as conexões** com a WorkSales e com o sistema que você usa hoje.
-2. **Cadastra a sua empresa:** produtos com preço, público, tom de voz e regras. Junta quase tudo sozinho (do que já sabe, do seu site, do sistema antigo e de outro assistente de IA que você use) e você só confere.
-3. **Lê o seu sistema antigo:** funis, etapas, campos, etiquetas, usuários e motivos de perda. Só lê, nunca altera.
-4. **Deixa você escolher o caminho:** melhorar a estrutura com as boas práticas do Playbook de CRM enquanto migra, ou levar tudo do jeito que está hoje.
-5. **Monta a WorkSales:** funis, etapas, campos, etiquetas e times, **sempre com uma prévia e o seu "sim"**.
-6. **Prepara os seus dados** nas planilhas da tela de importação. Você sobe aos poucos e ele confere cada lote.
-7. **Cuida do resto:** WhatsApp, modelos de mensagem, formulários, automações, robôs e agentes de IA.
-8. **Vira a chave com você** e acompanha as primeiras semanas.
-9. **Tira dúvidas de CRM** a qualquer hora.
+1. **Entende a sua operação atual.** Conecta no CRM que você usa hoje e lê funis, etapas, campos, etiquetas, usuários, produtos, origens dos leads e motivos de perda. Registra tudo em documentos e planilhas numa pasta do seu computador.
+2. **Cadastra a sua empresa na WorkSales:** produtos com preço, público, tom de voz e regras de atendimento. Junta quase tudo sozinho e você só confere.
+3. **Desenha como fica na WorkSales.** Você escolhe: levar do jeito que está ou melhorar com as boas práticas do Playbook de CRM. Ele entrega o de/para (para onde vai cada coisa), os funis e as etapas, o plano de campos, o plano de etiquetas, os motivos de perda, os times e a distribuição de leads.
+4. **Monta a WorkSales**, sempre com uma prévia e o seu "sim".
+5. **Prepara os seus dados:** limpa contatos e negócios e entrega as planilhas da tela de importação. Você sobe aos poucos e ele confere cada lote.
+6. **Cuida do resto:** WhatsApp e canais, modelos de mensagem do WhatsApp, formulários, automações e robôs (ManyChat, n8n, Make) e agentes de IA, com base de conhecimento e instruções prontas para testar.
+7. **Vira a chave com você** e acompanha as primeiras semanas.
+8. **Tira dúvidas de CRM** a qualquer hora.
+
+**Onde ficam os seus dados:** o sistema antigo é lido pelo conector do plugin, com a chave do próprio sistema; o conector só repassa a informação, não guarda a chave nem os dados e nunca altera nada lá. Documentos e planilhas ficam no seu computador. A WorkSales só recebe o que você aprovar.
 
 Na primeira conversa, ele mesmo explica tudo isso. Para ver de novo, escreva **o que você faz?**.
 

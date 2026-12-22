@@ -7,7 +7,7 @@
 
 ## Cenário A: Mesma conta de mensagens (WABA)
 1. Confirmar que a WABA conectada à WorkSales é a mesma que guarda os templates.
-2. Listar na Meta: `GET /{version}/{waba-id}/message_templates`.
+2. Listar os modelos antigos pelos caminhos de `ler-modelos-antigos.md`.
 3. Conferir via `whatsapp_template_catalog_read`; recriar via `whatsapp_template_draft_create` apenas ausentes ou rejeitados.
 
 ## Cenário B: Duas WABAs no mesmo Meta Business
@@ -18,6 +18,6 @@
 5. Conferir rechecagem de categoria (`status: rejected`) e qualidade `UNKNOWN` nas primeiras 24h (rampa de 2 a 4 semanas).
 
 ## Cenário C: Troca de Meta Business ou limpeza de legado
-1. Exportar catálogo antigo antes de perder acesso (`GET /message_templates`).
+1. Guardar o catálogo antigo antes de perder acesso (caminhos de `ler-modelos-antigos.md`).
 2. Descartar duplicados, campanhas encerradas e rejeitados antigos; limpar variáveis, categoria e botões.
 3. Subir rascunhos via `whatsapp_template_draft_create` (1 por template, com confirmação humana) e enviar na tela do canal.
