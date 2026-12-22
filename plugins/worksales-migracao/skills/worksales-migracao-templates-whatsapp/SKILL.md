@@ -43,11 +43,11 @@ Auditar o catálogo de templates de WhatsApp da API oficial do cliente, eliminar
 
 ## Pré-requisitos e entradas
 - Identificação da conta de mensagens (WABA) de origem, da conta que a WorkSales vai usar e do Meta Business de cada uma.
-- Catálogo antigo, lido sem pedir token: pela WorkSales, pelo sistema antigo, pelo conector oficial da Meta ou por prints do cliente, nesta ordem. Como fazer cada um em `references/ler-modelos-antigos.md`.
+- Catálogo antigo guardado antes de mexer no número, lido sem pedir token: pelo sistema antigo, pelo conector oficial da Meta ou por prints do cliente, nesta ordem. Nunca assuma que os modelos aparecem na WorkSales ao conectar o número: confira. Como fazer cada um em `references/ler-modelos-antigos.md`.
 - Lista de automações, cadências e campanhas que dependem de cada template.
 
 ## Passo a passo executável
-1. **Confirmar modelo de conta e ler destino (somente leitura):** no novo modelo da Meta (23/09/2026), templates ficam na conta de mensagens (separada do número). Consultar `whatsapp_template_catalog_read` (filtros `account_id`, `status`, `query`), `automation_catalog_read` e `campaign_whatsapp_read` na WorkSales.
+1. **Guardar o catálogo antigo e ler destino (somente leitura):** primeiro salve o catálogo antigo (`references/ler-modelos-antigos.md`). no novo modelo da Meta (23/09/2026), templates ficam na conta de mensagens (separada do número). Consultar `whatsapp_template_catalog_read` (filtros `account_id`, `status`, `query`), `automation_catalog_read` e `campaign_whatsapp_read` na WorkSales.
 2. **Auditar origem e classificar (`06-canais-comportamento/templates-whatsapp/catalogo-origem.csv` e `triagem-templates.csv`):** puxar `name`, `language`, `category`, `components`, `status`, `quality_score`, `rejected_reason`, `previous_category` e `correct_category`. Cruzar com uso real e classificar: `migra`, `recria como rascunho` ou `descarta` (duplicados, campanhas antigas, rejeitados sem uso). Identificar o cenário (A, B ou C) e fechar gate `templates_whatsapp_auditados`.
 3. **Executar o cenário escolhido** (ver `references/cenarios-templates-whatsapp.md`):
    - **Cenário A (mesma conta de mensagens):** conferir na WorkSales via `whatsapp_template_catalog_read`; recriar como rascunho apenas o que faltar ou estiver rejeitado.

@@ -30,7 +30,7 @@ Entrego as planilhas no formato da tela de importação da WorkSales, com **cont
 
 ### 5. Cuido do resto da operação
 - **WhatsApp e canais:** como ligar o número na WorkSales sem perder conversas.
-- **Modelos de mensagem do WhatsApp:** leio os que você tem hoje (pelo sistema antigo, pela WorkSales ou pelo conector oficial da Meta), separo os que valem a pena e deixo prontos para você enviar à Meta.
+- **Modelos de mensagem do WhatsApp:** guardo os que você tem hoje antes de mexer no número (pelo sistema antigo, pelo conector oficial da Meta ou por prints seus), separo os que valem a pena, recrio na WorkSales e acompanho a aprovação da Meta.
 - **Formulários** (Typeform, Tally, Fillout e outros): listo e recrio na WorkSales.
 - **Automações e robôs** (ManyChat, n8n, Make e outros): faço o inventário e traduzo para as automações da WorkSales.
 - **Agentes de IA:** monto a base de conhecimento do agente, escrevo as instruções dele e te ajudo a testar antes de colocar para atender.
