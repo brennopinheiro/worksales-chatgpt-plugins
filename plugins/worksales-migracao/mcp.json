@@ -31,7 +31,8 @@
         "x-clint-token": "${CLINT_API_TOKEN}",
         "x-datacrazy-token": "${DATACRAZY_API_TOKEN}",
         "x-rdstation-token": "${RDSTATION_API_TOKEN}",
-        "x-pipedrive-token": "${PIPEDRIVE_API_TOKEN}"
+        "x-pipedrive-token": "${PIPEDRIVE_API_TOKEN}",
+        "x-meta-token": "${META_API_TOKEN}"
       }
     }
   }

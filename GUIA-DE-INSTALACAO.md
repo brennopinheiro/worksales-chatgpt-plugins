@@ -8,10 +8,10 @@ O assistente de migração da WorkSales existe para o Claude e para o ChatGPT. O
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
 | Jeito recomendado       | **Claude Desktop, aba Code**, numa pasta do computador                                                                   | **Codex**, numa pasta do computador                                                                                    |
 | Outro jeito             | Cowork, com a mesma pasta                                                                                                | ChatGPT no navegador, dentro de um projeto                                                                             |
-| Endereço do plugin      | `brennopinheiro/worksales-plugins`                                                                                       | `brennopinheiro/worksales-chatgpt-plugins`                                                                             |
+| Endereço do plugin      | `brennopinheiro/worksales-claude-plugins`                                                                                       | `brennopinheiro/worksales-chatgpt-plugins`                                                                             |
 | Conexão com a WorkSales | Botão Conectar, com o seu login                                                                                          | Botão Conectar, com o seu login                                                                                        |
 | Lê Front, Kommo, Clint, Datacrazy e RD direto | Sim, com a chave no plugin | Só no Codex |
-| Manual passo a passo    | [Manual · Claude](https://github.com/brennopinheiro/worksales-plugins/blob/main/worksales-migracao/MANUAL-DO-CLIENTE.md) | [Manual · ChatGPT e Codex](https://github.com/brennopinheiro/worksales-chatgpt-plugins/blob/main/MANUAL-DO-CLIENTE.md) |
+| Manual passo a passo    | [Manual · Claude](https://github.com/brennopinheiro/worksales-claude-plugins/blob/main/worksales-migracao/MANUAL-DO-CLIENTE.md) | [Manual · ChatGPT e Codex](https://github.com/brennopinheiro/worksales-chatgpt-plugins/blob/main/MANUAL-DO-CLIENTE.md) |
 
 **Por que numa pasta?** O assistente guarda ali onde vocês pararam, o de/para e as planilhas prontas para subir. Nada se perde entre uma conversa e outra.
 
@@ -21,7 +21,7 @@ O assistente de migração da WorkSales existe para o Claude e para o ChatGPT. O
 
 1. Crie uma pasta `Migração WorkSales` no computador.
 2. Abra o **Claude Desktop** ([baixar](https://claude.ai/download)), aba **Code**, e escolha essa pasta.
-3. Escreva `/plugin marketplace add brennopinheiro/worksales-plugins` e aperte Enter.
+3. Escreva `/plugin marketplace add brennopinheiro/worksales-claude-plugins` e aperte Enter.
 4. Escreva `/plugin install worksales-migracao@worksales` e aperte Enter.
 5. Escreva `/mcp`, escolha **worksales** e entre com o seu login da WorkSales.
 6. Escreva **testar conexões**.
