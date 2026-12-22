@@ -12,7 +12,7 @@ Ele leva a sua operação comercial para a WorkSales com você, do começo ao fi
 2. **Desenha como fica a sua operação na WorkSales.** Você escolhe: levar do jeito que está ou melhorar com as boas práticas do Playbook de CRM. Ele entrega o de/para (para onde vai cada coisa), os funis e as etapas, o plano de campos, o plano de etiquetas, os motivos de perda, os times e a distribuição de leads.
 3. **Faz o setup da sua operação na WorkSales:** cria funis, etapas, campos, etiquetas, motivos de perda e times, e cadastra o que a WorkSales precisa saber da empresa (produtos com preço, público, tom de voz e regras de atendimento). Sempre com uma prévia e o seu "sim".
 4. **Prepara as planilhas de carga para a importação:** contatos, negócios (cards), etiquetas, campos e histórico de conversas, já limpos. Você sobe aos poucos e ele confere cada lote.
-5. **Cuida do resto:** WhatsApp e canais, modelos de mensagem do WhatsApp, formulários, automações e robôs (ManyChat, n8n, Make) e agentes de IA, com base de conhecimento e instruções prontas para testar.
+5. **Cuida do resto:** WhatsApp e canais, modelos de mensagem do WhatsApp, formulários, automações de chatbot e fluxos (ManyChat, n8n, Make) e agentes de IA, com base de conhecimento e instruções prontas para testar.
 6. **Vira a chave com você** e acompanha as primeiras semanas.
 7. **Tira dúvidas de CRM** a qualquer hora.
 
@@ -93,7 +93,7 @@ Primeiro, ache o seu sistema na tabela. Depois siga a coluna **O que fazer**.
 
 | Seu sistema | Tem conector? | O que fazer |
 | --- | --- | --- |
-| **Front** (wts.chat, Helena) | Sim, com a chave | Gere a chave em **Ajustes > Integrações > Integração via API > Novo** e siga o Passo 3. |
+| **Front** | Sim, com a chave | Gere a chave em **Ajustes > Integrações > Integração via API > Novo** e siga o Passo 3. |
 | **HubSpot** | Sim, oficial | Abra [o HubSpot no ChatGPT](https://chatgpt.com/plugins/hubspot), clique em **Conectar** e entre com a sua conta. Um Super Admin do HubSpot instala primeiro. [Ajuda](https://knowledge.hubspot.com/integrations/connect-your-hubspot-account-to-chatgpt) |
 | **Pipedrive** | Sim, oficial | Abra [o Pipedrive no ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ad0b95f0a5481919d299d60b62ece32) e clique em **Conectar**. [Ajuda](https://support.pipedrive.com/article/mcp-chatgpt) |
 | **ActiveCampaign** | Sim, oficial | Siga [o passo a passo do ActiveCampaign](https://developers.activecampaign.com/page/connect-chatGPT). Precisa ser administrador. |
