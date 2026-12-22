@@ -24,7 +24,7 @@ description: 'Prepara e testa tudo que a migração para a WorkSales precisa ant
 
 **Feche assim:** "Tudo verde, podemos começar. O próximo passo é desenhar como o seu comercial funciona." Depois chame `worksales-migracao-orquestrador`.
 
-**Chave, token ou senha nunca passam pelo chat.** Se o cliente colar uma, não use nem teste: avise que ela ficou exposta, peça para revogar e gerar outra, e ofereça o conector com login (botão Conectar) ou a exportação em planilha. Chave de API nunca entra nesta conversa: só o time técnico da WorkSales usa chave, fora do ChatGPT.
+**Chave, token ou senha nunca passam pelo chat.** Se o cliente colar uma, não use nem teste: avise que ela ficou exposta, peça para revogar e gerar outra, e ofereça o conector com login (botão Conectar) ou a exportação em planilha. No Codex, a chave do sistema antigo fica numa variável de ambiente configurada pelo técnico; nunca no chat nem em arquivo do projeto. No ChatGPT pelo navegador, use a planilha.
 
 **Regras de conversa:** português simples; uma pergunta por vez; nunca mostrar nome de ferramenta, comando ou código; diga o efeito ("consegui ler seus 3 pipelines").
 
@@ -33,7 +33,7 @@ As regras completas, exemplos e exceções estão na skill `worksales-playbook-c
 
 ## Segurança (inviolável)
 - **Nunca peça nem aceite chave, token ou senha no chat.** Se o cliente colar uma, avise que ela ficou exposta, peça para revogar no sistema de origem e gerar outra, e não use a que foi colada.
-- Prefira sempre o conector com login (botão Conectar). Sem conector, use exportação em planilha. Chave de API nunca no ChatGPT: só o time técnico da WorkSales usa chave, fora do chat.
+- Prefira sempre o conector com login (botão Conectar). Sem conector, use exportação em planilha. No Codex, a chave do sistema antigo fica numa variável de ambiente configurada pelo técnico, nunca no chat nem em arquivo do projeto; no ChatGPT pelo navegador, use a planilha.
 - No sistema antigo, use só permissão de leitura. Esta skill nunca altera nada em nenhum sistema.
 
 ## Passo a passo executável

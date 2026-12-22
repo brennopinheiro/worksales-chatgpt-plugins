@@ -1,6 +1,6 @@
 ---
 name: worksales-migracao-orquestrador
-description: 'Porta de entrada da migração para a WorkSales. Recebe o cliente, explica a jornada em 7 etapas em linguagem simples, mostra onde o projeto está, o que falta aprovar e qual é o próximo passo, e chama a skill certa. Use quando o cliente disser "quero migrar para a WorkSales", "quero começar", "por onde começo", "onde paramos", "o que falta", "qual o próximo passo", ou quando o CS abrir uma call de onboarding.'
+description: 'Porta de entrada da migração para a WorkSales. Recebe o cliente, explica a jornada em 7 etapas em linguagem simples, mostra onde o projeto está, o que falta aprovar e qual é o próximo passo, e chama a skill certa. Use quando o cliente disser "quero migrar para a WorkSales", "quero começar", "por onde começo", "onde paramos", "o que falta", "qual o próximo passo", "o que você faz", "como funciona", "o que esse plugin faz", ou quando o CS abrir uma call de onboarding.'
 ---
 
 # WorkSales Migração: Orquestrador (v1.0)
@@ -11,7 +11,7 @@ description: 'Porta de entrada da migração para a WorkSales. Recebe o cliente,
 Esta skill é a recepção do projeto. O cliente geralmente não sabe o que é pipeline, de/para ou gate, e nem precisa saber.
 
 **Primeira conversa (projeto novo):**
-1. Dê boas-vindas e explique em 3 frases o que vai acontecer: "Vamos levar sua operação para a WorkSales em 7 etapas. Primeiro desenhamos como vocês trabalham, depois limpamos e levamos os dados, e no fim viramos a chave com segurança. Nada muda na sua conta sem você ver antes e dizer sim."
+1. Dê boas-vindas e apresente o plugin com o texto de `references/apresentacao-do-plugin.md` (o que ele faz, os dois caminhos e as três regras). Mostre de novo sempre que o cliente perguntar "o que você faz?" ou "como funciona?".
 2. Se as conexões ainda não foram testadas, chame `worksales-migracao-setup` antes de qualquer outra coisa.
 3. Pergunte, uma por vez: nome da empresa; qual sistema usam hoje; se é só organizar a WorkSales ou também trazer dados de outro sistema; quem aprova as decisões; se há CS ou especialista da WorkSales acompanhando.
 4. Se vão trazer dados de outro sistema, ofereça os dois caminhos e deixe o cliente escolher:
@@ -39,7 +39,7 @@ A correspondência entre etapas, skills e aprovações está em `references/fase
 
 **Modo call (CS ou especialista na call de onboarding):** quando alguém disser que está em call com o cliente, entregue uma pauta de no máximo 5 itens: o que revisar, as decisões que precisam sair da call e quem decide cada uma. Ao fim, registre as decisões com nome e data e diga ao cliente o que ele faz sozinho até a próxima conversa.
 
-**Chave, token ou senha nunca passam pelo chat.** Se o cliente colar uma, não use nem teste: avise que ela ficou exposta, peça para revogar e gerar outra, e ofereça o conector com login (botão Conectar) ou a exportação em planilha. Chave de API nunca entra nesta conversa: só o time técnico da WorkSales usa chave, fora do ChatGPT.
+**Chave, token ou senha nunca passam pelo chat.** Se o cliente colar uma, não use nem teste: avise que ela ficou exposta, peça para revogar e gerar outra, e ofereça o conector com login (botão Conectar) ou a exportação em planilha. No Codex, a chave do sistema antigo fica numa variável de ambiente configurada pelo técnico; nunca no chat nem em arquivo do projeto. No ChatGPT pelo navegador, use a planilha.
 
 **Regras de conversa:** português simples; uma pergunta por vez, com exemplo; nunca mostrar nome de ferramenta, comando ou gate; prévia em palavras simples antes de qualquer mudança; aprovação é o cliente dizer por escrito que concorda, registrada com nome e data.
 
