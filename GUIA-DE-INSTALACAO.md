@@ -10,7 +10,7 @@ O assistente de migração da WorkSales existe para o Claude e para o ChatGPT. O
 | Outro jeito             | Cowork, com a mesma pasta                                                                                                | ChatGPT no navegador, dentro de um projeto                                                                             |
 | Endereço do plugin      | `brennopinheiro/worksales-plugins`                                                                                       | `brennopinheiro/worksales-chatgpt-plugins`                                                                             |
 | Conexão com a WorkSales | Botão Conectar, com o seu login                                                                                          | Botão Conectar, com o seu login                                                                                        |
-| Lê o Front direto       | Sim, com a chave do Front no plugin                                                                                      | Só no Codex                                                                                                            |
+| Lê Front, Kommo, Clint, Datacrazy e RD direto | Sim, com a chave no plugin | Só no Codex |
 | Manual passo a passo    | [Manual · Claude](https://github.com/brennopinheiro/worksales-plugins/blob/main/worksales-migracao/MANUAL-DO-CLIENTE.md) | [Manual · ChatGPT e Codex](https://github.com/brennopinheiro/worksales-chatgpt-plugins/blob/main/MANUAL-DO-CLIENTE.md) |
 
 **Por que numa pasta?** O assistente guarda ali onde vocês pararam, o de/para e as planilhas prontas para subir. Nada se perde entre uma conversa e outra.

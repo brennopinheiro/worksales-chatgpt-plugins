@@ -5,7 +5,7 @@ Plugin que guia o cliente, passo a passo e em português simples, na migração 
 | Conector                     | Endereço                              | Como entra                                                          |
 | ---------------------------- | ------------------------------------- | ------------------------------------------------------------------- |
 | WorkSales                    | `https://hub.worksales.app/mcp`       | Login da WorkSales (OAuth), botão Conectar                          |
-| Front CRM (wts.chat, Helena) | `https://mcp-front.worksales.app/mcp` | Só no Codex: chave do Front na variável `FRONT_API_TOKEN`. Opcional |
+| Origem (Front, Kommo, Clint, Datacrazy, RD Station CRM, Pipedrive) | `https://mcp-origem.worksales.app/mcp` | Só no Codex: chave do sistema antigo na variável de ambiente (ex.: `FRONT_API_TOKEN`). Opcional, só leitura |
 
 ## Instalar
 

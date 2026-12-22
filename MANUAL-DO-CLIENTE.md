@@ -45,10 +45,10 @@ Se pulou essa parte: abra **Plugins**, entre em **WorkSales Migração** e cliqu
 
 Veja na tabela da seção **"Como conectar o seu sistema antigo"**, mais abaixo, qual é o caminho do seu sistema.
 
-**Vem do Front (wts.chat, Helena)?** No Codex, o conector já vem no assistente. Só falta a chave:
+**Vem do Front, Kommo, Clint, Datacrazy ou RD Station CRM?** No Codex, o conector já vem no assistente. Só falta a chave:
 
-1. No Front, vá em **Configurações > Integrações** e gere um token. Ele começa com `pn_`.
-2. Peça ao seu técnico para guardar o token na variável de ambiente `FRONT_API_TOKEN` do computador.
+1. Gere a chave no seu sistema (o caminho de cada um está na tabela mais abaixo).
+2. Peça ao seu técnico para guardar a chave no computador, na variável do seu sistema: `FRONT_API_TOKEN`, `KOMMO_API_TOKEN` (e `KOMMO_SUBDOMINIO`), `CLINT_API_TOKEN`, `DATACRAZY_API_TOKEN` ou `RDSTATION_API_TOKEN`.
 3. Feche e abra o Codex.
 
 No ChatGPT pelo navegador, use a exportação em planilha.
@@ -83,14 +83,17 @@ Primeiro, ache o seu sistema na tabela. Depois siga a coluna **O que fazer**.
 
 | Seu sistema | Tem conector? | O que fazer |
 | --- | --- | --- |
-| **Front** (wts.chat, Helena) | Sim, só no Codex | Siga o Passo 3 acima. No ChatGPT pelo navegador, use a planilha. |
+| **Front** (wts.chat, Helena) | Sim, só no Codex | Gere a chave em **Ajustes > Integrações > Integração via API > Novo** e siga o Passo 3. |
 | **HubSpot** | Sim, oficial | Abra [o HubSpot no ChatGPT](https://chatgpt.com/plugins/hubspot), clique em **Conectar** e entre com a sua conta. Um Super Admin do HubSpot instala primeiro. [Ajuda](https://knowledge.hubspot.com/integrations/connect-your-hubspot-account-to-chatgpt) |
 | **Pipedrive** | Sim, oficial | Abra [o Pipedrive no ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ad0b95f0a5481919d299d60b62ece32) e clique em **Conectar**. [Ajuda](https://support.pipedrive.com/article/mcp-chatgpt) |
 | **ActiveCampaign** | Sim, oficial | Siga [o passo a passo do ActiveCampaign](https://developers.activecampaign.com/page/connect-chatGPT). Precisa ser administrador. |
 | **Salesforce** | Sim, oficial | Procure **Salesforce** em Plugins e clique em **Conectar**. |
-| **RD Station** (CRM ou Marketing) | Sim, oficial, mas não tem botão pronto | Siga [o passo a passo da RD Station](https://www.rdstation.com/inteligencia-artificial/chatgpt/). Se travar, use a planilha. |
+| **RD Station CRM** | Sim, só no Codex | Gere a chave em **seu nome > Perfil > Token da instância** e siga o Passo 3. Ou siga [o passo a passo da RD Station](https://www.rdstation.com/inteligencia-artificial/chatgpt/). |
 | **Zoho CRM, Bitrix24** | Oficial, mas só com configuração técnica | Peça ajuda ao técnico ou use a planilha. |
-| **Kommo, Clint, Datacrazy, Ploomes, Agendor, PipeRun, Moskit, Nectar** ou outro | Não tem conector oficial | Use a **planilha** (abaixo). |
+| **Kommo** | Sim, só no Codex | Um administrador gera a chave em **Configurações > Marketplace de integrações > Criar integração > Privada > Gerar token de longa duração**. Siga o Passo 3. |
+| **Clint** | Sim, só no Codex (plano Elite) | Um administrador copia a chave em **Conta > API**. Siga o Passo 3. |
+| **Datacrazy** | Sim, só no Codex | Crie a chave em **Configurações > Chaves de API**. Siga o Passo 3. |
+| **Ploomes, Agendor, PipeRun, Moskit, Nectar** ou outro | Não tem conector | Use a **planilha** (abaixo). |
 
 > Use sempre um usuário que **só lê**, se o seu sistema permitir. Alguns conectores pedem plano pago do ChatGPT.
 

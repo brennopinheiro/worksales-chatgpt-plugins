@@ -13,7 +13,7 @@ description: 'Prepara e testa tudo que a migração para a WorkSales precisa ant
 **Abra assim:** "Antes de começar, vou conferir se consigo falar com a sua WorkSales, se temos uma pasta para guardar o projeto e como vou ler os dados do seu sistema atual. Eu só leio, não mudo nada. Leva uns 5 minutos."
 
 **Pergunte, uma por vez:**
-1. Qual sistema você usa hoje para vendas e atendimento? (Ex.: Front, HubSpot, RD Station, Pipedrive, ActiveCampaign, Kommo, planilha.)
+1. Qual sistema você usa hoje para vendas e atendimento? (Ex.: Front, Kommo, Clint, Datacrazy, HubSpot, RD Station, Pipedrive, ActiveCampaign, planilha.)
 2. Você tem login de administrador nesse sistema?
 3. Além dele, usa formulários, automações ou chatbots em outra ferramenta? (Ex.: Typeform, ManyChat, n8n.)
 
@@ -43,7 +43,7 @@ As regras completas, exemplos e exceções estão na skill `worksales-playbook-c
    - Erro de permissão: 🟡. Explique o que a função não permite e quem na empresa pode dar acesso.
 2. **Testar a pasta do projeto:** confirmar que a conversa está dentro de um projeto do ChatGPT só para a migração (o andamento fica nos arquivos desse projeto). Fora de um projeto: 🟡, oriente a criar um projeto ("Novo projeto", com o nome da empresa) e abrir as conversas da migração dentro dele.
 3. **Testar o sistema antigo:** consultar `references/conectores-por-sistema.md` e escolher o caminho:
-   - **Front CRM (wts.chat, Helena):** o conector já vem no plugin. Siga `references/origem-front-crm.md`: no Codex, o token fica na variável de ambiente `FRONT_API_TOKEN` (nunca no chat) e você testa lendo os funis; no ChatGPT pelo navegador, use a planilha.
+   - **Front, Kommo, Clint, Datacrazy, RD Station CRM ou Pipedrive:** o conector de origem já vem no plugin. Siga `references/origem-por-chave.md`: no Codex, a chave fica na variável de ambiente do sistema (nunca no chat; no ChatGPT pelo navegador, use a planilha) e você testa com `origem_conexao` e `origem_resumo`.
    - **A · Conector com login:** se as ferramentas do conector estiverem disponíveis, fazer uma leitura pequena (ex.: contar contatos ou listar pipelines). Leu: 🟢.
    - **C · Planilha:** pedir os exports listados na referência e conferir se abrem e têm cabeçalho. Arquivos ok: 🟢.
    - **B · Chave só de leitura:** não existe no ChatGPT. Se o sistema não tiver conector, use a planilha; casos especiais ficam com o time técnico da WorkSales.

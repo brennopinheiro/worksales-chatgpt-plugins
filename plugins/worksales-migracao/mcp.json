@@ -21,11 +21,17 @@
         }
       }
     },
-    "front-crm": {
+    "origem": {
       "type": "streamable-http",
-      "url": "https://mcp-front.worksales.app/mcp",
+      "url": "https://mcp-origem.worksales.app/mcp",
       "headers": {
-        "Authorization": "Bearer ${FRONT_API_TOKEN}"
+        "x-front-token": "${FRONT_API_TOKEN}",
+        "x-kommo-token": "${KOMMO_API_TOKEN}",
+        "x-kommo-subdominio": "${KOMMO_SUBDOMINIO}",
+        "x-clint-token": "${CLINT_API_TOKEN}",
+        "x-datacrazy-token": "${DATACRAZY_API_TOKEN}",
+        "x-rdstation-token": "${RDSTATION_API_TOKEN}",
+        "x-pipedrive-token": "${PIPEDRIVE_API_TOKEN}"
       }
     }
   }
