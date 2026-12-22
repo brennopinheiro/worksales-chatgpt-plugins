@@ -75,6 +75,8 @@ O teste só lê. Nada muda na WorkSales nem no seu sistema antigo.
 
 Escreva **quero começar minha migração para a WorkSales**. Para retomar outro dia: **onde paramos?**.
 
+Para a WorkSales conhecer a sua empresa (produtos, preços, público e regras), escreva **cadastrar minha empresa**. O assistente junta quase tudo sozinho e só pergunta o que faltar. Se você usa outro assistente de IA há tempo, ele te dá um texto pronto para colar lá e trazer o que aquele assistente já sabe.
+
 Quer só levar a operação do jeito que está hoje, sem redesenhar? Escreva **quero importar do jeito que está**.
 
 ## Como conectar o seu sistema antigo

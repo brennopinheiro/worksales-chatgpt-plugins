@@ -1,6 +1,6 @@
 # WorkSales Migração para o ChatGPT e o Codex
 
-Plugin que guia o cliente, passo a passo e em português simples, na migração do CRM antigo para a WorkSales. Traz 16 skills (jornada de migração, caminho rápido "importar como está" e o Playbook de CRM WorkSales v6, de Brenno Pinheiro) e dois conectores:
+Plugin que guia o cliente, passo a passo e em português simples, na migração do CRM antigo para a WorkSales. Traz 17 skills (jornada de migração, cadastro do contexto da empresa, caminho rápido "importar como está" e o Playbook de CRM WorkSales v6, de Brenno Pinheiro) e dois conectores:
 
 | Conector                     | Endereço                              | Como entra                                                          |
 | ---------------------------- | ------------------------------------- | ------------------------------------------------------------------- |

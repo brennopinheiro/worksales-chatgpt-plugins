@@ -4,7 +4,7 @@
 | Etapa que o cliente vê | Skill | Aprovação (gate no estado) |
 | --- | --- | --- |
 | 1. Preparar e conectar | `worksales-migracao-setup` | `conexoes_testadas` |
-| 2. Mapear a operação | `worksales-nivelamento-processo` + `worksales-templates-biblioteca` | `planta_aprovada` |
+| 2. Mapear a empresa e a operação | `worksales-contexto-empresa` (primeiro), depois `worksales-nivelamento-processo` + `worksales-templates-biblioteca` | `contexto_aprovado`, `planta_aprovada` |
 | 3. Fazer o de/para | `worksales-origem-auditoria-depara` | `depara_assinado` |
 | 4. Montar a WorkSales | `worksales-execucao-assistida` (estrutura) + frentes A e B | `estrutura_criada` |
 | 5. Importar os dados (feito pelo cliente, na tela de importação) | `worksales-higienizacao-carga` (planilhas) + `worksales-execucao-assistida` (acompanha e confere) | `regras_limpeza_aprovadas`, `piloto_aprovado` |
@@ -26,6 +26,7 @@
 | 5. Virar a chave | `worksales-validacao-golive` | `go_nogo` |
 
 ## Fluxo principal e frentes paralelas
+0. **F0 `worksales-contexto-empresa`** (nos dois caminhos, logo depois do setup) -> gate: `contexto_aprovado`.
 1. **F1 `worksales-nivelamento-processo`** (usa **F2 `worksales-templates-biblioteca`**) -> gate: `planta_aprovada`.
 2. **F3 `worksales-origem-auditoria-depara`** -> gate: `depara_assinado`.
 3. **F5 `worksales-execucao-assistida` (montar)** -> gate: `estrutura_criada`. Times, canais e modelos de mensagem (F6 e F11) prontos antes da importação.
@@ -56,6 +57,7 @@ fase_atual: "F1"
 cs_responsavel: "<nome ou null>"
 gates:
   conexoes_testadas: { status: aberto, por: null, data: null }
+  contexto_aprovado: { status: aberto, por: null, data: null }
   planta_aprovada: { status: aberto, por: null, data: null }
   depara_assinado: { status: aberto, por: null, data: null }
   depara_simples_aprovado: { status: aberto, por: null, data: null } # só no caminho rápido
@@ -84,7 +86,7 @@ gates:
 ```
 
 ## Pasta do cliente
-- `01-discovery.md`, `01-planta-casa-nova/`
+- `01-contexto/` (ficha de contexto e fontes), `01-discovery.md`, `01-planta-casa-nova/`
 - `02-origem/`, `03-depara.csv`
 - `04-limpeza/`, `04-carga/`, `05-execucao/`
 - `06-canais-comportamento/` (inclui `historico-mensagens/` e `templates-whatsapp/`)

@@ -10,7 +10,7 @@ description: 'Caminho rápido: leva a operação do cliente para a WorkSales do 
 ## Como conduzir a conversa
 **Onde estamos:** Caminho rápido · Importar como está. Mapa deste caminho (marque a etapa atual com ▶ e as concluídas com ✓):
 ```
-1. Preparar e conectar
+1. Preparar e conectar (inclui cadastrar empresa e produtos)
 2. De/para simplificado (o que existe hoje e o nome na WorkSales)
 3. Montar igual na WorkSales
 4. Importar os dados (você sobe na tela de importação, aos poucos)

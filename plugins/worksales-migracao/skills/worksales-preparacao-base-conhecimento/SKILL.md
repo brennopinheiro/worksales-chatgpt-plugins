@@ -48,7 +48,7 @@ Transformar materiais brutos de um agente ou operação antiga (PDFs, documentos
 - `fluxos/triagem-4-baldes.csv` quando houver fluxos no Balde 2.
 
 ## Passo a passo executável
-1. **Ler Contexto e bases atuais (somente leitura):** chamar `context_read` nas 6 seções (`empresa`, `experts`, `publicos`, `links`, `variaveis`, `regras`), `ai_agent_lifecycle_read` e `ai_agent_design_context_read` para não duplicar o que já está cadastrado.
+1. **Ler Contexto e bases atuais (somente leitura):** chamar `context_read` nas 6 seções (`empresa`, `experts`, `publicos`, `links`, `variaveis`, `regras`), `ai_agent_lifecycle_read` e `ai_agent_design_context_read` para não duplicar o que já está cadastrado. Se `contexto_aprovado` já estiver fechado (skill `worksales-contexto-empresa`), use a ficha `01-contexto/ficha-contexto.md` e só complete o que faltar para o agente.
 2. **Ingestão e extração limpa:** extrair texto/Markdown limpo de PDFs (ex.: `pdftotext`/poppler), documentos e URLs em `agentes-ia/base-conhecimento/extraido/`, removendo cabeçalhos/rodapés repetidos, tabelas quebradas e copy institucional sem resposta útil. Separar o prompt legado em instrução de conversa (vai para a 2.12) e conteúdo de consulta (fica na 2.10).
 3. **Triagem Contexto x Base de Conhecimento (`triagem-contexto-x-base.csv` e `contexto-proposto.yaml`):**
    - **Vai para Contexto (fonte única estruturada):** `empresa`, `experts`, `publicos`, `links` oficiais, `variaveis` (`{{workspace.chave}}`) e `regras` (incluindo limites comerciais: desconto até 50, parcelas até 24, garantia até 90 dias; texto até 280 chars).

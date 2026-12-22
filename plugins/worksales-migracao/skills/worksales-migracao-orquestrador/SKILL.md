@@ -19,14 +19,15 @@ Esta skill é a recepção do projeto. O cliente geralmente não sabe o que é p
    - **Caminho rápido:** importar do jeito que está hoje, com os mesmos nomes, e melhorar com o tempo. Use a skill `worksales-importacao-direta`, que tem um mapa próprio de 5 etapas.
    Registre a escolha em `caminho` no estado do projeto. O cliente pode trocar do rápido para o completo a qualquer momento.
    Se o sistema de hoje for **Front, Kommo, Clint, Datacrazy, RD Station CRM ou Pipedrive**, diga que o plugin lê direto, sem exportar planilha, no Codex, depois que a chave estiver na variável de ambiente; no ChatGPT pelo navegador, pela planilha (passo a passo em `worksales-migracao-setup/references/origem-por-chave.md`).
-5. No caminho completo, mostre o mapa da jornada (abaixo) com a etapa atual marcada e diga qual é o próximo passo e quanto tempo costuma levar.
+5. Nos dois caminhos, logo depois do setup, chame `worksales-contexto-empresa` para cadastrar empresa, produtos, públicos e regras. Ela aproveita a memória do assistente, o outro assistente que o cliente usa, o site e o sistema antigo, e quase não precisa de perguntas.
+6. No caminho completo, mostre o mapa da jornada (abaixo) com a etapa atual marcada e diga qual é o próximo passo e quanto tempo costuma levar.
 
 **Projeto em andamento ("onde paramos?"):** leia o estado do projeto (inclusive `caminho`: no rápido, use o mapa da skill `worksales-importacao-direta`) e responda com o mapa, as aprovações pendentes (em palavras simples, com quem precisa aprovar) e uma única recomendação de próximo passo.
 
 **Mapa da jornada (mostre sempre assim, marcando a etapa atual com ▶ e as concluídas com ✓):**
 ```
 1. Preparar e conectar
-2. Mapear a operação
+2. Mapear a empresa e a operação
 3. Fazer o de/para
 4. Montar a WorkSales (estrutura, times, canais e modelos de mensagem)
 5. Importar os dados (o cliente sobe na tela de importação, aos poucos)
