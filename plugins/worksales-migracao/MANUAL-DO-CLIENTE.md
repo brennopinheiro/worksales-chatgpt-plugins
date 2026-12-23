@@ -98,7 +98,7 @@ Cada tema da migração tem a sua conversa, sempre aberta no projeto `migracao_w
 | D. Automações e chatbots | "migrar minhas automações" | em paralelo; rascunho depois da estrutura criada |
 | E. Agentes de IA | "preparar a base de conhecimento", depois "criar um agente de IA" | em paralelo, depois da conversa 2 |
 
-**Caminho rápido** (levar do jeito que está): 1. Setup › 2. "cadastrar minha empresa" › 3. "quero importar do jeito que está", depois "acompanhar a importação" › 4. "conferir e virar a chave". As frentes A a E são as mesmas.
+**Caminho "manter como está"** (levar do jeito que está): 1. Setup › 2. "cadastrar minha empresa" › 3. "quero importar do jeito que está", depois "acompanhar a importação" › 4. "conferir e virar a chave". As frentes A a E são as mesmas.
 
 Se você usa outro assistente de IA há tempo, na conversa 2 ele te dá um texto pronto para colar lá e trazer o que aquele assistente já sabe da sua empresa.
 

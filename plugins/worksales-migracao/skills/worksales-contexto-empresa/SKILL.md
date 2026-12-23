@@ -25,7 +25,7 @@ description: 'Preenche o Contexto da WorkSales (dados da empresa, produtos e ofe
 
 **Aprovação em blocos pequenos.** Mostre a ficha por partes (empresa; produtos; expert; públicos; links; regras) e peça o "sim" de cada parte. Ao gravar, a WorkSales mostra uma prévia; o "sim" do cliente nela basta.
 
-**Feche assim:** diga o que foi cadastrado e onde fica na WorkSales (Contexto e Catálogo), o que ficou pendente e quem vai responder. Próximo passo: no caminho completo, desenhar o processo comercial nesta mesma conversa com "desenhar minha operação"; no caminho rápido, "Esta parte acabou. Abra uma conversa nova nesta mesma pasta e mande "quero importar do jeito que está"."
+**Feche assim:** diga o que foi cadastrado e onde fica na WorkSales (Contexto e Catálogo), o que ficou pendente e quem vai responder. Próximo passo: no caminho "reorganizar (de/para)", desenhar o processo comercial nesta mesma conversa com "desenhar minha operação"; no caminho "manter como está", "Esta parte acabou. Abra uma conversa nova nesta mesma pasta e mande "quero importar do jeito que está"."
 
 ### Regras de conversa (valem em toda a jornada)
 - **Chave, token ou senha nunca passam pelo chat.** Se o cliente colar uma, não use nem teste: avise que ela ficou exposta, peça para revogar e gerar outra, e peça para gerar outra chave, que vai no arquivo de chaves do Codex (o assistente cria e abre para ele colar). Se não der, siga com a estrutura (funis, etapas, campos, etiquetas) passada pelo cliente; contatos, oportunidades e conversas só na etapa 5. A chave do sistema antigo fica no arquivo de chaves do Codex, que o assistente cria e abre para o cliente colar (passo a passo em `worksales-migracao-setup/references/origem-por-chave.md`), nunca no chat nem em arquivo do projeto.
@@ -72,4 +72,4 @@ Deixar o Contexto e o Catálogo da WorkSales preenchidos e aprovados no começo 
 - Ficha com fonte de cada item, 0 conflitos sem decisão e pendências com dono.
 
 ## Próxima skill recomendada
-- `worksales-nivelamento-processo` (desenho do processo comercial, nesta mesma conversa), ou `worksales-importacao-direta` no caminho rápido (conversa nova, "quero importar do jeito que está").
+- `worksales-nivelamento-processo` (desenho do processo comercial, nesta mesma conversa), ou `worksales-importacao-direta` no caminho "manter como está" (conversa nova, "quero importar do jeito que está").
