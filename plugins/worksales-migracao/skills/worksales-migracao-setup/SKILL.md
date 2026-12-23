@@ -80,7 +80,7 @@ Depois de reabrir o Codex, faça o teste de conexão. **"Chave vazia" se decide 
 
 Leia o contexto da conta WorkSales (só leitura).
 
-- Respondeu: confirme com o cliente o nome da empresa e a função dele ("Você está na conta **X**, como **Admin**. É essa a conta que vai receber a migração?"). Se não for a conta certa, peça para entrar de novo com o login certo. Se a função não puder importar dados, diga quem na empresa pode dar acesso.
+- Respondeu: confirme com o cliente o nome da empresa e a função dele ("Você está na conta **X**, como **Admin**. É essa a conta que vai receber a migração?"). Se não for a conta certa, nada é lido nem criado nela: peça para entrar de novo com o login certo. Grave no `estado_do_projeto.yaml` qual conexão é a da empresa. Se a função não puder importar dados, diga quem na empresa pode dar acesso.
 - Ferramentas da WorkSales indisponíveis: oriente: em Plugins, abra **WorkSales Migração** e clique em **Conectar** (no terminal: `codex mcp login worksales`), e entre com o login da WorkSales no navegador que abrir. Depois, "pronto". Depois de 2 tentativas sem conectar, registre 🔴 na WorkSales, siga para o Passo 6 e indique falar com o time WorkSales.
 - Veja também se há alguma prévia esperando aprovação na conta e avise.
 
